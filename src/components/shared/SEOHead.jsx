@@ -24,7 +24,7 @@ export default function SEOHead({
   const base = PAGE_META[pageName];
   const title = overrideTitle || base?.title || PAGE_META.Home.title;
   const description = overrideDescription || base?.description || PAGE_META.Home.description;
-  const image = overrideImage || DEFAULT_IMAGE;
+  const image = overrideImage ? absoluteUrl(overrideImage) : DEFAULT_IMAGE;
   const url = overrideUrl || (overrideTitle || !base ? currentCanonical() : absoluteUrl(base.path));
   const type = overrideType || 'website';
 

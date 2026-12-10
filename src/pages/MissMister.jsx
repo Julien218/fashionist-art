@@ -5,8 +5,8 @@ import { Calendar, MapPin, Ticket, CheckCircle, AlertCircle, Loader2, QrCode, Cl
 import { Input } from '@/components/ui/input';
 
 const PRICE = 15;
-const LOGO_URL = "https://media.base44.com/images/public/69a460cb984c65f748b49e7d/2db995f80_454009299_122112677468384538_2558620218814362312_n.jpg";
-const POSTER_URL = "https://media.base44.com/images/public/69a460cb984c65f748b49e7d/5baf7f039_grok-image-7dcac967-c0bd-4390-8ae0-3d285ca4549f.png";
+const LOGO_URL = "/media/2db995f80_454009299_122112677468384538_2558620218814362312_n.jpg";
+const POSTER_URL = "/media/5baf7f039_grok-image-7dcac967-c0bd-4390-8ae0-3d285ca4549f.webp";
 
 // Ornement doré SVG
 const GoldOrnament = () => (

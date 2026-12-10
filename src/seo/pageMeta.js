@@ -7,7 +7,7 @@
 export const SITE_URL = 'https://www.fashionistartdour.be';
 export const SITE_NAME = "Fashionist'ART Dour";
 export const DEFAULT_IMAGE =
-  'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a460cb984c65f748b49e7d/ef497c4fd_artisteimageb.jpg';
+  'https://www.fashionistartdour.be/media/ef497c4fd_artisteimageb.jpg';
 
 export const PAGE_META = {
   Home: {

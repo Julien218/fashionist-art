@@ -8,7 +8,7 @@ export default function SchemaOrgPerson({ person = {} }) {
       "name": person.name,
       "alternateName": person.stage_name || person.name,
       "description": person.discipline,
-      "image": person.photo_url,
+      "image": person.photo_url && person.photo_url.startsWith("/") ? `https://www.fashionistartdour.be${person.photo_url}` : person.photo_url,
       "jobTitle": person.discipline,
       "sameAs": [
         person.website,

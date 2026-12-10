@@ -1,6 +1,6 @@
 import React from 'react';
 
-const LOGO_URL = "https://media.base44.com/images/public/6a035427dca907aa03b71398/30db7f0e0_logoFashionistArtLogo.png";
+const LOGO_URL = "/media/30db7f0e0_logoFashionistArtLogo.webp";
 
 export default function Logo({ size = "md" }) {
   const heights = {

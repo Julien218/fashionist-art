@@ -35,10 +35,10 @@ export default function SchemaOrgEvent({ event = {} }) {
         "@type": "Organization",
         "name": event.organizerName || "Fashionist'ART",
         "url": event.organizerUrl || "https://fashionistart.base44.app",
-        "logo": event.organizerLogo || "https://media.base44.com/images/public/6a035427dca907aa03b71398/30db7f0e0_logoFashionistArtLogo.png"
+        "logo": event.organizerLogo || "https://www.fashionistartdour.be/media/30db7f0e0_logoFashionistArtLogo.webp"
       },
       "image": [
-        event.image || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a460cb984c65f748b49e7d/ef497c4fd_artisteimageb.jpg"
+        event.image || "https://www.fashionistartdour.be/media/ef497c4fd_artisteimageb.jpg"
       ],
       "url": event.url || "https://fashionistart.base44.app"
     };
