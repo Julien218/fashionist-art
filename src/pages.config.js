@@ -60,6 +60,7 @@ import HistoireValidation from './pages/HistoireValidation';
 import Home from './pages/Home';
 import Infos from './pages/Infos';
 import Legal from './pages/Legal';
+import Login from './pages/Login';
 import MyArtist from './pages/MyArtist';
 import ParticipantFormPage from './pages/ParticipantFormPage';
 import Partners from './pages/Partners';
@@ -85,6 +86,7 @@ export const PAGES = {
     "Home": Home,
     "Infos": Infos,
     "Legal": Legal,
+    "Login": Login,
     "MyArtist": MyArtist,
     "ParticipantFormPage": ParticipantFormPage,
     "Partners": Partners,
