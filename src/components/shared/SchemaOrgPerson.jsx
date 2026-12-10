@@ -18,7 +18,7 @@ export default function SchemaOrgPerson({ person = {} }) {
         person.youtube,
         person.linkedin
       ].filter(Boolean),
-      "url": person.url || `https://fashionistart.base44.app/artist-detail?id=${person.id}`
+      "url": person.url || `https://www.fashionistartdour.be/ArtistDetail?id=${person.id}`
     };
 
     if (person.full_bio || person.short_bio) {

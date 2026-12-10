@@ -3,7 +3,7 @@ import { Share2, Facebook, Instagram, Link, Check, Youtube, MessageSquare } from
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { toast } from 'sonner';
 
-const BASE_URL = 'https://fashionistart.base44.app';
+const BASE_URL = 'https://www.fashionistartdour.be';
 const VIDEO_URL = 'https://youtu.be/Ti8_bJHM8VM?si=yJ3jtYRkaF1GoI3U';
 const HASHTAGS_FR = '#FashionistART #ModeArt #Dour #Belgique #EventGratuit #FestivalMode #Art2027 #JSInnovIA #JYTrixAI';
 const SIGNATURE = '💻 Plateforme développée par JS-Innov.IA (Pagin Julien) & JY-TrixAI';

@@ -25,7 +25,7 @@ export default function SchemaOrgEvent({ event = {} }) {
       },
       "offers": {
         "@type": "Offer",
-        "url": event.offerUrl || "https://fashionistart.base44.app",
+        "url": event.offerUrl || "https://www.fashionistartdour.be",
         "price": event.price || "0",
         "priceCurrency": event.currency || "EUR",
         "availability": "https://schema.org/InStock",
@@ -34,13 +34,13 @@ export default function SchemaOrgEvent({ event = {} }) {
       "organizer": {
         "@type": "Organization",
         "name": event.organizerName || "Fashionist'ART",
-        "url": event.organizerUrl || "https://fashionistart.base44.app",
+        "url": event.organizerUrl || "https://www.fashionistartdour.be",
         "logo": event.organizerLogo || "https://www.fashionistartdour.be/media/30db7f0e0_logoFashionistArtLogo.webp"
       },
       "image": [
         event.image || "https://www.fashionistartdour.be/media/ef497c4fd_artisteimageb.jpg"
       ],
-      "url": event.url || "https://fashionistart.base44.app"
+      "url": event.url || "https://www.fashionistartdour.be"
     };
 
     // Ajouter les artistes si fournis
@@ -50,7 +50,7 @@ export default function SchemaOrgEvent({ event = {} }) {
         "name": artist.name,
         "description": artist.discipline,
         "image": artist.photo_url,
-        "url": artist.url || `https://fashionistart.base44.app/artist-detail?id=${artist.id}`
+        "url": artist.url || `https://www.fashionistartdour.be/ArtistDetail?id=${artist.id}`
       }));
     }
 

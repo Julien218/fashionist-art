@@ -17,12 +17,12 @@ const PAGES = [
 // Also output XML sitemap content as a hidden element for crawlers
 const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fashionistart.base44.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://fashionistart.base44.app/programme</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fashionistart.base44.app/artists</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fashionistart.base44.app/gallery</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://fashionistart.base44.app/infos</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://fashionistart.base44.app/billetterie</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.fashionistartdour.be/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.fashionistartdour.be/Programme</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.fashionistartdour.be/Artists</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.fashionistartdour.be/Gallery</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.fashionistartdour.be/Infos</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.fashionistartdour.be/Billetterie</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>`;
 
 export default function Sitemap() {
