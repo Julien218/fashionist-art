@@ -5,19 +5,19 @@ export default function SchemaOrgEvent({ event = {} }) {
     const schema = {
       "@context": "https://schema.org",
       "@type": "Event",
-      "name": event.name || "Fashionist'ART 2026",
-      "description": event.description || "Une fusion unique entre mode et art au Centre Sportif d'Élouges (Dour). Une expérience immersive mêlant performances, ateliers et expositions. Entrée gratuite !",
-      "startDate": event.startDate || "2026-04-18T10:00:00+02:00",
-      "endDate": event.endDate || "2026-04-18T22:00:00+02:00",
+      "name": event.name || "Fashionist'ART 2027",
+      "description": event.description || "Une fusion unique entre mode et art au Centre Athéna (Dour). Une expérience immersive mêlant performances, ateliers et expositions. Entrée gratuite !",
+      "startDate": event.startDate || "2027-04-15T10:00:00+02:00",
+      "endDate": event.endDate || "2027-04-18T21:00:00+02:00",
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "location": {
         "@type": "Place",
-        "name": event.locationName || "Centre Sportif d'Élouges",
+        "name": event.locationName || "Centre Athéna",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": event.streetAddress || "Rue du Stade",
-          "addressLocality": event.city || "Élouges",
+          "streetAddress": event.streetAddress || "Rue Émile Estiévenart 14",
+          "addressLocality": event.city || "Dour",
           "postalCode": event.postalCode || "7370",
           "addressRegion": event.region || "Hainaut",
           "addressCountry": event.country || "BE"
@@ -29,16 +29,16 @@ export default function SchemaOrgEvent({ event = {} }) {
         "price": event.price || "0",
         "priceCurrency": event.currency || "EUR",
         "availability": "https://schema.org/InStock",
-        "validFrom": event.validFrom || "2026-01-01"
+        "validFrom": event.validFrom || "2026-09-01"
       },
       "organizer": {
         "@type": "Organization",
         "name": event.organizerName || "Fashionist'ART",
         "url": event.organizerUrl || "https://fashionistart.base44.app",
-        "logo": event.organizerLogo || "https://media.base44.com/images/public/6a035427dca907aa03b71398/30db7f0e0_logoFashionistArtLogo.png"
+        "logo": event.organizerLogo || "https://www.fashionistartdour.be/media/30db7f0e0_logoFashionistArtLogo.webp"
       },
       "image": [
-        event.image || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a460cb984c65f748b49e7d/ef497c4fd_artisteimageb.jpg"
+        event.image || "https://www.fashionistartdour.be/media/ef497c4fd_artisteimageb.jpg"
       ],
       "url": event.url || "https://fashionistart.base44.app"
     };

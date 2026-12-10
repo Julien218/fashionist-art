@@ -15,7 +15,7 @@ export default function Legal() {
             { title: "2. Hébergement", content: <p>Ce site est hébergé par Base44. Les données sont stockées conformément aux normes européennes.</p> },
             { title: "3. Propriété intellectuelle", content: <p>L'ensemble du contenu (textes, images, logos, vidéos) est protégé par le droit d'auteur. Le nom <strong className="text-white">Fashionist'ART</strong> et l'identité visuelle sont des éléments protégés.</p> },
             { title: "4. Responsabilité", content: <p>L'organisateur s'efforce de fournir des informations exactes. Il décline toute responsabilité pour les erreurs ou omissions sur ce site.</p> },
-            { title: "5. CGU", content: <p>En accédant à ce site, l'utilisateur accepte les présentes conditions. L'inscription à l'événement (18 avril 2026, Centre Sportif d'Élouges, Dour) est gratuite. L'organisateur se réserve le droit de modifier le programme.</p> },
+            { title: "5. CGU", content: <p>En accédant à ce site, l'utilisateur accepte les présentes conditions. L'inscription à l'événement (15-18 avril 2027, Centre Athéna, Dour) est gratuite. L'organisateur se réserve le droit de modifier le programme.</p> },
             { title: "6. Droit applicable", content: <p>Les présentes mentions sont régies par le droit belge. Tout litige sera soumis aux tribunaux de <em>[À compléter]</em>, Belgique.</p> },
           ].map(({ title, content }) => (
             <section key={title}>

@@ -4,7 +4,7 @@ import { supabase } from '@/api/supabaseClient';
 const AuthContext = createContext();
 
 const ADMIN_EMAILS = [
-  'oliver.trevis@outlook.be',
+  'olivier.trevis@outlook.be',
   // Ajouter d'autres admins si besoin
 ];
 

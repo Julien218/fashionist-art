@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Volume2, VolumeX } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
-const LOGO_URL = "https://media.base44.com/images/public/6a035427dca907aa03b71398/30db7f0e0_logoFashionistArtLogo.png";
-const BG_URL = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a460cb984c65f748b49e7d/ef497c4fd_artisteimageb.jpg";
+const LOGO_URL = "/media/30db7f0e0_logoFashionistArtLogo.webp";
+const BG_URL = "/media/ef497c4fd_artisteimageb.jpg";
 
 // URL par défaut hardcodée (vidéo intro officielle)
 const DEFAULT_INTRO_EMBED = "https://www.youtube-nocookie.com/embed/Ti8_bJHM8VM?autoplay=1&mute=1&controls=1&modestbranding=1&playsinline=1&rel=0";
@@ -158,7 +158,7 @@ export default function SplashScreen({ onDone }) {
                     <span className="font-script text-[#FF2D8A]">Fashionist'</span>
                     <span className="font-display font-black text-white">ART</span>
                   </div>
-                  <p className="text-white/60 font-display text-lg mt-2">18 avril 2026 · Dour, Belgique</p>
+                  <p className="text-white/60 font-display text-lg mt-2">15-18 avril 2027 · Dour, Belgique</p>
                   <p className="text-white/40 text-sm mt-1">Entrée gratuite</p>
                 </div>
                 <button

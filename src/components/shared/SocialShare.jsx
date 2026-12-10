@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 
 const BASE_URL = 'https://fashionistart.base44.app';
 const VIDEO_URL = 'https://youtu.be/Ti8_bJHM8VM?si=yJ3jtYRkaF1GoI3U';
-const HASHTAGS_FR = '#FashionistART #ModeArt #Dour #Belgique #EventGratuit #FestivalMode #Art2026 #JSInnovIA #JYTrixAI';
+const HASHTAGS_FR = '#FashionistART #ModeArt #Dour #Belgique #EventGratuit #FestivalMode #Art2027 #JSInnovIA #JYTrixAI';
 const SIGNATURE = '💻 Plateforme développée par JS-Innov.IA (Pagin Julien) & JY-TrixAI';
 
 // Génère le texte pré-rédigé selon la page / contexte
@@ -14,10 +14,10 @@ function buildShareText({ title, description, pageUrl }) {
   const desc = description || "Une fusion unique entre mode et art — entrée GRATUITE !";
 
   return {
-    short: `✨ ${title || "Fashionist'ART"} — ${desc}\n📅 18 avril 2026 | Centre Sportif d'Élouges, Dour 🇧🇪\n🎟️ Entrée gratuite !\n🎬 Vidéo : ${VIDEO_URL}\n👉 ${url}\n${HASHTAGS_FR}\n\n${SIGNATURE}`,
-    facebook: `🎨✨ ${title || "Fashionist'ART 2026"} ✨🎨\n\n${desc}\n\n📅 Date : Samedi 18 avril 2026\n📍 Lieu : Centre Sportif d'Élouges, Dour, Belgique\n🎟️ Entrée GRATUITE — places limitées !\n\n🎬 Découvrez la vidéo officielle : ${VIDEO_URL}\n🔗 Réservez votre place : ${url}\n\n${HASHTAGS_FR}\n\n${SIGNATURE}`,
-    twitter: `✨ ${title || "Fashionist'ART 2026"} — Mode & Art à Dour 🇧🇪\n📅 18 avril 2026 | Entrée GRATUITE !\n🎬 ${VIDEO_URL}\n🎟️ ${url}\n#FashionistART #ModeArt #Dour #Belgique #JSInnovIA`,
-    whatsapp: `🎨 *${title || "Fashionist'ART 2026"}* 🎨\n\n${desc}\n\n📅 *18 avril 2026*\n📍 Centre Sportif d'Élouges, Dour, Belgique\n🎟️ Entrée *gratuite* !\n\n🎬 Vidéo officielle : ${VIDEO_URL}\n👉 ${url}\n\n${HASHTAGS_FR}\n\n_${SIGNATURE}_`,
+    short: `✨ ${title || "Fashionist'ART"} — ${desc}\n📅 15-18 avril 2027 | Centre Athéna, Dour 🇧🇪\n🎟️ Entrée gratuite !\n🎬 Vidéo : ${VIDEO_URL}\n👉 ${url}\n${HASHTAGS_FR}\n\n${SIGNATURE}`,
+    facebook: `🎨✨ ${title || "Fashionist'ART 2027"} ✨🎨\n\n${desc}\n\n📅 Date : du jeudi 15 au dimanche 18 avril 2027\n📍 Lieu : Centre Athéna, Dour, Belgique\n🎟️ Entrée GRATUITE — places limitées !\n\n🎬 Découvrez la vidéo officielle : ${VIDEO_URL}\n🔗 Réservez votre place : ${url}\n\n${HASHTAGS_FR}\n\n${SIGNATURE}`,
+    twitter: `✨ ${title || "Fashionist'ART 2027"} — Mode & Art à Dour 🇧🇪\n📅 15-18 avril 2027 | Entrée GRATUITE !\n🎬 ${VIDEO_URL}\n🎟️ ${url}\n#FashionistART #ModeArt #Dour #Belgique #JSInnovIA`,
+    whatsapp: `🎨 *${title || "Fashionist'ART 2027"}* 🎨\n\n${desc}\n\n📅 *15-18 avril 2027*\n📍 Centre Athéna, Dour, Belgique\n🎟️ Entrée *gratuite* !\n\n🎬 Vidéo officielle : ${VIDEO_URL}\n👉 ${url}\n\n${HASHTAGS_FR}\n\n_${SIGNATURE}_`,
   };
 }
 

@@ -64,7 +64,7 @@ export default function ArtistDetail() {
 
   return (
     <div className="py-12 px-4">
-      <SEOHead pageName="Artists" title={`${artist.name} — ${artist.discipline} | Fashionist'ART 2026`} description={artist.short_bio || artist.full_bio || `${artist.name} participera à Fashionist'ART le 18 avril 2026 à Dour, Belgique. ${artist.discipline}. Entrée gratuite !`} image={artist.photo_url} />
+      <SEOHead title={`${artist.name} — ${artist.discipline} | Fashionist'ART Dour 2027`} description={(artist.short_bio || artist.full_bio || `${artist.name} (${artist.discipline}) participe à Fashionist'ART Dour, festival mode & art du 15 au 18 avril 2027 à Dour, Belgique.`).slice(0, 160)} image={artist.photo_url} type="profile" />
       <SchemaOrgPerson person={artist} />
       <div className="max-w-4xl mx-auto">
         {/* Back button */}

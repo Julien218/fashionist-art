@@ -33,7 +33,7 @@ export default function Layout({ children, currentPageName }) {
   const isAdmin = user?.role === 'admin' || user?.role === 'super_admin';
   const isAdminPage = currentPageName === 'Admin';
 
-  const bgImage = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a460cb984c65f748b49e7d/ef497c4fd_artisteimageb.jpg";
+  const bgImage = "/media/ef497c4fd_artisteimageb.jpg";
 
   const handleSplashDone = () => setShowSplash(false);
 
@@ -49,7 +49,8 @@ export default function Layout({ children, currentPageName }) {
   return (
     <>
     <div className="min-h-screen bg-[#0A0A0F] text-white flex flex-col" style={{position:'relative'}}>
-      <SEOHead pageName={currentPageName} />
+      {/* Artists et ArtistDetail gèrent leur propre SEOHead */}
+      {!['Artists', 'ArtistDetail'].includes(currentPageName) && <SEOHead pageName={currentPageName} />}
       {showSplash && <SplashScreen onDone={handleSplashDone} />}
       <div
         className="fixed inset-0 z-0 pointer-events-none select-none"
@@ -70,7 +71,7 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex items-center justify-between h-16 md:h-[72px]">
             <Link to={createPageUrl('Home')} className="flex items-center">
               <img
-                src="https://media.base44.com/images/public/6a035427dca907aa03b71398/30db7f0e0_logoFashionistArtLogo.png"
+                src="/media/30db7f0e0_logoFashionistArtLogo.webp"
                 alt="Fashionist'ART"
                 className="h-10 w-auto object-contain"
                 style={{ filter: 'drop-shadow(0 2px 10px rgba(212,175,55,0.35))' }}
@@ -202,7 +203,7 @@ export default function Layout({ children, currentPageName }) {
             <div className="md:col-span-1">
               <div className="flex flex-col gap-3 mb-4">
                 <img
-                  src="https://media.base44.com/images/public/6a035427dca907aa03b71398/30db7f0e0_logoFashionistArtLogo.png"
+                  src="/media/30db7f0e0_logoFashionistArtLogo.webp"
                   alt="Fashionist'ART — Logo officiel"
                   className="h-14 w-auto object-contain"
                   style={{ filter: 'drop-shadow(0 2px 12px rgba(212,175,55,0.25))' }}
@@ -244,9 +245,9 @@ export default function Layout({ children, currentPageName }) {
             </div>
           </div>
           <div className="border-t border-white/5 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/20 text-xs">© 2026 ASBL Starlight Dour — Fashionist'ART. Tous droits réservés.</p>
+            <p className="text-white/20 text-xs">© 2027 ASBL Starlight Dour — Fashionist'ART. Tous droits réservés.</p>
             <div className="flex items-center gap-2">
-              <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a460cb984c65f748b49e7d/19955f85a_Logo_JS-InnovIA_EvoluTion_Autonome_02-26.png" alt="JS-InnovIA" className="h-6 opacity-40 hover:opacity-80 transition-opacity" />
+              <img src="/media/19955f85a_Logo_JS-InnovIA_EvoluTion_Autonome_02-26.jpg" alt="JS-InnovIA" className="h-6 opacity-40 hover:opacity-80 transition-opacity" />
               <span className="text-white/20 text-xs">Propulsé par JS-InnovIA</span>
             </div>
           </div>

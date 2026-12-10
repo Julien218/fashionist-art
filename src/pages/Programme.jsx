@@ -30,10 +30,10 @@ const categoryBadge = {
   conference: 'text-cyan-400',
 };
 
-const EVENT_DATE = new Date(2026, 3, 18); // 18 avril 2026
+const EVENT_DATE = new Date(2027, 3, 15); // 15-18 avril 2027
 
 function InteractiveCalendar() {
-  const [currentMonth, setCurrentMonth] = useState(new Date(2026, 3, 1));
+  const [currentMonth, setCurrentMonth] = useState(new Date(2027, 3, 1));
   const [added, setAdded] = useState(false);
 
   const year = currentMonth.getFullYear();
@@ -44,10 +44,10 @@ function InteractiveCalendar() {
   const monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
   const dayNames = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 
-  const isEventDay = (d) => year === 2026 && month === 3 && d === 18;
+  const isEventDay = (d) => year === 2027 && month === 3 && d >= 15 && d <= 18;
 
   const addToGoogleCalendar = () => {
-    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Fashionist'ART%202026&dates=20260418T090000Z/20260418T210000Z&details=Entr%C3%A9e+gratuite+!+Une+fusion+unique+entre+mode+et+art.&location=Centre+Sportif+d'%C3%89louges,+Rue+du+Stade,+%C3%89louges,+7370+Dour,+Belgique`;
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Fashionist'ART%202027&dates=20270415T080000Z/20270418T190000Z&details=Entr%C3%A9e+gratuite+!+Une+fusion+unique+entre+mode+et+art.&location=Centre+Ath%C3%A9na,+Rue+%C3%89mile+Esti%C3%A9venart+14,+7370+Dour,+Belgique`;
     window.open(url, '_blank');
     setAdded(true);
   };
@@ -96,7 +96,7 @@ function InteractiveCalendar() {
       <div className="mt-5 flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-white/10">
         <div className="flex items-center gap-2 text-sm text-white/60">
           <span className="w-3 h-3 rounded-full bg-[#FF2D8A] inline-block" />
-          18 avril 2026 — Entrée gratuite !
+          15-18 avril 2027 — Entrée gratuite !
         </div>
         <button
           onClick={addToGoogleCalendar}
@@ -128,10 +128,10 @@ export default function Programme() {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <FreeBadge />
-          <SocialShare title="Programme — Fashionist'ART" description="Découvrez le programme complet de Fashionist'ART — 18 avril 2026 — Centre Sportif d'Élouges (Dour)" />
+          <SocialShare title="Programme — Fashionist'ART" description="Découvrez le programme complet de Fashionist'ART — 15-18 avril 2027 — Centre Athéna (Dour)" />
         </div>
 
-        <SectionTitle title="Programme" subtitle="18 avril 2026 — Centre Sportif d'Élouges (Dour), Belgique" />
+        <SectionTitle title="Programme" subtitle="15-18 avril 2027 — Centre Athéna (Dour), Belgique" />
 
         <InteractiveCalendar />
 
@@ -191,7 +191,7 @@ export default function Programme() {
                         )}
                         {event.description && <p className="mt-3 text-sm text-white/50 leading-relaxed">{event.description}</p>}
                       </div>
-                      <SocialShare title={`${event.title} — Fashionist'ART`} description={`${event.title} à ${event.start_time} — Fashionist'ART — 18 avril 2026`} />
+                      <SocialShare title={`${event.title} — Fashionist'ART`} description={`${event.title} à ${event.start_time} — Fashionist'ART — 15-18 avril 2027`} />
                     </div>
                   </div>
                 </motion.div>

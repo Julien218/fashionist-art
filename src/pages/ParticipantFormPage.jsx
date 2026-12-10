@@ -94,7 +94,7 @@ export default function ParticipantFormPage() {
         <div className="text-center mb-10">
           <span className="text-[#FF2D8A] text-xs font-display font-semibold uppercase tracking-widest block mb-3">Formulaire de participation</span>
           <h1 className="font-display font-black text-3xl text-white mb-2">Fashionist'<span className="text-[#FF2D8A]">ART</span></h1>
-          <p className="text-white/50 text-sm">18 avril 2026 · Centre Sportif d'Élouges, Dour</p>
+          <p className="text-white/50 text-sm">15-18 avril 2027 · Centre Athéna, Dour</p>
         </div>
 
         <motion.form initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
