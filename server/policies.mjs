@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+
 // Qui peut lire / écrire quoi. Par défaut : réservé aux administrateurs.
 //   publicRead      : lisible par tout le monde (champs sensibles retirés)
 //   publicWhere     : filtre supplémentaire pour la lecture publique
@@ -29,12 +31,16 @@ function formData(d, forced = {}) {
   if (typeof out.email === 'string') out.email = out.email.trim().toLowerCase().slice(0, 200);
   return { ...out, ...forced };
 }
+const isPublishedPost = (r) => r.published === true || ['published', 'publie', 'publié'].includes(String(r.status || '').toLowerCase());
+// Fiche artiste visible seulement si elle est validée ou marquée « afficher sur le site ».
+const isVisibleArtist = (r) => r.show_on_site === true || ['approved', 'active'].includes(String(r.status || '').toLowerCase());
 const published = (r) => !r.status || ['published', 'active', 'approved', 'publie', 'publié', 'validated', 'live'].includes(String(r.status).toLowerCase());
 
 export const POLICIES = {
   // ---- Contenu public du site ----
   Artist: {
     publicRead: true,
+    publicWhere: isVisibleArtist,
     tokenField: 'info_request_token',
     ownerField: 'owner_user_id',
     protectedFields: ['status', 'show_on_site', 'info_request_token', 'info_request_token_expires_at', 'share_slug'],
@@ -45,7 +51,7 @@ export const POLICIES = {
   ArtistWork: { publicRead: true, ownerField: 'owner_user_id' },
   ArtistBioGenerated: { publicRead: true },
   ArtistDailySpotlight: { publicRead: true },
-  BlogPost: { publicRead: true, publicWhere: published },
+  BlogPost: { publicRead: true, publicWhere: isPublishedPost },
   GalleryMedia: { publicRead: true },
   HistoryPage: { publicRead: true },
   HomePageConfig: { publicRead: true },
@@ -89,7 +95,11 @@ export const POLICIES = {
   },
   NewsletterSubscriber: {
     uniqueField: 'email',
-    publicCreate: (d) => formData(d, { unsubscribed: false }),
+    publicCreate: (d) => formData(d, { unsubscribed: false, consent_date: new Date().toISOString(), unsubscribe_token: crypto.randomBytes(24).toString('hex') }),
+    onDuplicate: (existing, d) => (existing.unsubscribed
+      ? { unsubscribed: false, consent: true, consent_date: new Date().toISOString(), unsubscribed_at: null, first_name: existing.first_name || d.first_name || null,
+          unsubscribe_token: existing.unsubscribe_token || crypto.randomBytes(24).toString('hex') }
+      : null),
   },
 
   // ---- Accès par lien personnel ----

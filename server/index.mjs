@@ -22,7 +22,6 @@ const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || '')
 const EMAIL_FROM = process.env.EMAIL_FROM || "Fashionist'ART <noreply@jsinnovia.com>";
 const SESSION_DAYS = 30;
 const LINK_MINUTES = 30;
-const SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
 const pool = process.env.DATABASE_URL ? new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5 }) : null;
 
@@ -327,7 +326,14 @@ app.post('/api/entities/:entity', needDb, wrap(async (req, res) => {
   }
   if (policy.uniqueField && data[policy.uniqueField]) {
     const dup = await pool.query(`SELECT * FROM records WHERE entity = $1 AND lower(data->>'${policy.uniqueField}') = lower($2) LIMIT 1`, [req.params.entity, String(data[policy.uniqueField])]);
-    if (dup.rows[0]) return res.json(admin ? toRecord(dup.rows[0]) : { id: dup.rows[0].id, already_exists: true });
+    if (dup.rows[0]) {
+      // Nouvelle demande d'une adresse déjà connue : on la réactive si elle s'était désinscrite.
+      const reopen = policy.onDuplicate ? policy.onDuplicate(toRecord(dup.rows[0]), data) : null;
+      const row = reopen
+        ? (await pool.query('UPDATE records SET data = data || $2::jsonb, updated_at = now() WHERE id = $1 RETURNING *', [dup.rows[0].id, JSON.stringify(reopen)])).rows[0]
+        : dup.rows[0];
+      return res.json(admin ? toRecord(row) : { id: row.id, already_exists: !reopen, ok: true });
+    }
   }
   const { rows } = await pool.query(
     'INSERT INTO records (id, entity, data, created_by) VALUES ($1,$2,$3,$4) RETURNING *',
@@ -385,29 +391,43 @@ app.post('/api/integrations/send-email', wrap(async (req, res) => {
 
 // ---- Téléversement d'images (personnes connectées) ----
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-const upload = multer({
-  storage: multer.diskStorage({
-    destination: UPLOAD_DIR,
-    filename: (req, file, cb) => cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${path.extname(file.originalname).toLowerCase().replace(/[^.a-z0-9]/g, '')}`),
-  }),
-  limits: { fileSize: 15 * 1024 * 1024 },
-  fileFilter: (req, file, cb) => cb(null, /^image\/(jpeg|png|webp|gif)$/.test(file.mimetype)),
-});
+// Le type annoncé par le navigateur ne compte pas : on lit la signature du fichier
+// et c'est elle qui fixe l'extension (jamais de .html/.svg servi depuis /uploads).
+function imageKind(buf) {
+  if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpg';
+  if (buf.length > 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
+  if (buf.length > 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') return 'webp';
+  if (buf.length > 6 && /^GIF8[79]a$/.test(buf.toString('ascii', 0, 6))) return 'gif';
+  return null;
+}
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024, files: 1 } });
 app.post('/api/integrations/upload', wrap(async (req, res) => {
   if (!(await currentUser(req))) throw fail(401, 'Connexion requise');
   await new Promise((ok, ko) => upload.single('file')(req, res, (e) => (e ? ko(fail(400, 'Fichier refusé')) : ok())));
-  if (!req.file) throw fail(400, 'Image JPEG, PNG, WebP ou GIF requise');
-  res.json({ file_url: `/uploads/${req.file.filename}` });
+  const kind = req.file && imageKind(req.file.buffer);
+  if (!kind) throw fail(400, 'Image JPEG, PNG, WebP ou GIF requise');
+  const name = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}.${kind}`;
+  await fs.promises.writeFile(path.join(UPLOAD_DIR, name), req.file.buffer, { mode: 0o644 });
+  res.json({ file_url: `/uploads/${name}` });
 }));
-app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '30d', index: false }));
+app.use('/uploads', (req, res, next) => {
+  if (!/^\/[A-Za-z0-9-]+\.(jpg|png|webp|gif)$/.test(req.path)) return res.status(404).end();
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self'");
+  next();
+}, express.static(UPLOAD_DIR, { maxAge: '30d', index: false, dotfiles: 'deny' }));
 
-// ---- Désinscription newsletter (lien signé) ----
-const unsubscribeToken = (email) => crypto.createHmac('sha256', SECRET).update(String(email).toLowerCase()).digest('hex').slice(0, 32);
+// ---- Désinscription newsletter (jeton personnel enregistré à l'inscription) ----
 app.post('/api/newsletter/unsubscribe', needDb, wrap(async (req, res) => {
-  const email = String(req.body?.email || '').toLowerCase();
-  if (!email || req.body?.token !== unsubscribeToken(email)) throw fail(400, 'Lien de désinscription invalide');
-  await pool.query(`UPDATE records SET data = data || '{"status":"unsubscribed","unsubscribed":true}'::jsonb, updated_at = now()
-                    WHERE entity = 'NewsletterSubscriber' AND lower(data->>'email') = $1`, [email]);
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const token = String(req.body?.token || '');
+  if (token.length < 16) throw fail(400, 'Lien de désinscription invalide');
+  const { rowCount } = await pool.query(
+    `UPDATE records SET data = data || jsonb_build_object('unsubscribed', true, 'unsubscribed_at', now()), updated_at = now()
+     WHERE entity = 'NewsletterSubscriber' AND data->>'unsubscribe_token' = $1 AND ($2 = '' OR lower(data->>'email') = $2)`,
+    [token, email],
+  );
+  if (!rowCount) throw fail(400, 'Lien de désinscription invalide');
   res.json({ ok: true });
 }));
 
