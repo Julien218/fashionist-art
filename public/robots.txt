@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /Admin
 Disallow: /MyArtist
+Disallow: /Login
+Disallow: /api/
 Sitemap: https://www.fashionistartdour.be/sitemap.xml

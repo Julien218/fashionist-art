@@ -20,14 +20,15 @@ export default function Billetterie() {
     e.preventDefault();
     if (!form.accepts_terms) { toast.error('Veuillez accepter les conditions générales.'); return; }
     setLoading(true);
-    await base44.entities.Registration.create({ ...form, source: 'website' });
-    await base44.integrations.Core.SendEmail({
-      to: form.email,
-      subject: "Confirmation d'inscription — Fashionist'ART — 15-18 avril 2027",
-      body: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#0A0A0F;color:#fff;padding:40px;border-radius:16px;"><h1 style="color:#FF2D8A;">Fashionist'<span style="color:#fff;font-weight:900;">ART</span></h1><h2 style="color:#fff;">Votre inscription est confirmée !</h2><p>Bonjour ${form.first_name} ${form.last_name},</p><p style="color:#aaa;">Votre inscription à <strong style="color:#fff;">Fashionist'ART</strong> est bien enregistrée.</p><div style="background:rgba(255,45,138,0.1);border:1px solid rgba(255,45,138,0.3);border-radius:12px;padding:20px;text-align:center;margin:20px 0;"><p style="margin:0;color:#FF2D8A;font-weight:700;font-size:18px;">📅 15-18 avril 2027</p><p style="margin:5px 0 0;color:#aaa;">📍 Centre Athéna (Dour), Belgique</p><span style="display:inline-block;margin-top:10px;background:linear-gradient(135deg,#D4AF37,#F5D76E);color:#000;padding:4px 16px;border-radius:20px;font-weight:700;font-size:12px;">🎉 ENTRÉE GRATUITE</span></div><p style="color:#aaa;">À très bientôt !</p><p style="color:#555;font-size:11px;">© 2027 Fashionist'ART</p></div>`
-    });
-    setLoading(false);
-    setSuccess(true);
+    try {
+      // Le serveur enregistre l'inscription et envoie lui-même l'e-mail de confirmation.
+      await base44.entities.Registration.create({ ...form, source: 'website' });
+      setSuccess(true);
+    } catch (err) {
+      toast.error(err.message || "L'inscription n'a pas pu être enregistrée. Réessayez dans un instant.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Fashionist'ART")}&dates=20270415T080000Z/20270418T190000Z&details=${encodeURIComponent("Fashionist'ART — Entrée gratuite !")}&location=${encodeURIComponent("Centre Athéna, Dour, Belgique")}`;

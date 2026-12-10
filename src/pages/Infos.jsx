@@ -23,10 +23,15 @@ export default function Infos() {
     e.preventDefault();
     if (!form.consent_rgpd) { toast.error('Veuillez accepter la politique de confidentialité.'); return; }
     setSending(true);
-    await base44.entities.ContactMessage.create(form);
-    setSending(false);
-    toast.success('Message envoyé !');
-    setForm({ name: '', email: '', message: '', consent_rgpd: false });
+    try {
+      await base44.entities.ContactMessage.create(form);
+      toast.success('Message envoyé !');
+      setForm({ name: '', email: '', message: '', consent_rgpd: false });
+    } catch (err) {
+      toast.error(err.message || "Le message n'a pas pu être envoyé.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
