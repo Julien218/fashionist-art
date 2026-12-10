@@ -30,13 +30,13 @@ export default function Home() {
   return (
     <div>
       <SchemaOrgEvent event={{
-        name: "Fashionist'ART 2026",
-        description: "Une fusion unique entre mode et art au Centre Sportif d'Élouges (Dour). Entrée gratuite !",
-        startDate: "2026-04-18T10:00:00+02:00",
-        endDate: "2026-04-18T22:00:00+02:00",
-        locationName: "Centre Sportif d'Élouges",
-        streetAddress: "Rue du Stade",
-        city: "Élouges",
+        name: "Fashionist'ART 2027",
+        description: "Une fusion unique entre mode et art au Centre Athéna (Dour). Entrée gratuite !",
+        startDate: "2027-04-15T10:00:00+02:00",
+        endDate: "2027-04-18T21:00:00+02:00",
+        locationName: "Centre Athéna",
+        streetAddress: "Rue Émile Estiévenart 14",
+        city: "Dour",
         postalCode: "7370",
         region: "Hainaut",
         country: "BE",
@@ -58,7 +58,7 @@ export default function Home() {
         <div className="max-w-3xl mx-auto text-center">
           <span className="text-[#FF2D8A] text-xs font-display font-semibold uppercase tracking-widest block mb-4">Compte à rebours</span>
           <h2 className="font-display font-black text-[clamp(1.4rem,3.5vw,2.5rem)] text-white mb-2 tracking-tight uppercase">L'événement commence dans</h2>
-          <p className="text-white/40 text-sm mb-10">18 avril 2026 · Centre Sportif d'Élouges, Dour</p>
+          <p className="text-white/40 text-sm mb-10">15-18 avril 2027 · Centre Athéna, Dour</p>
           <Countdown />
         </div>
       </section>
@@ -73,7 +73,7 @@ export default function Home() {
           </div>
           <SectionTitle
             title="Une expérience immersive"
-            subtitle="Fashionist'ART est un événement unique qui célèbre la fusion entre la mode et l'art. Le 18 avril 2026 au Centre Sportif d'Élouges (Dour), plongez dans un univers créatif où performances, expositions et ateliers vous attendent."
+            subtitle="Fashionist'ART est un événement unique qui célèbre la fusion entre la mode et l'art. Du 15 au 18 avril 2027 au Centre Athéna (Dour), plongez dans un univers créatif où performances, expositions et ateliers vous attendent."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {HIGHLIGHTS.map((h, i) => (

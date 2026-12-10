@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { CalendarPlus, Share2, Facebook, Linkedin, Twitter } from 'lucide-react';
 import { toast } from 'sonner';
 
-const EVENT_DATE = new Date('2026-04-18T10:00:00+02:00');
+const EVENT_DATE = new Date('2027-04-15T10:00:00+02:00');
 
 function pad(n) { return String(n).padStart(2, '0'); }
 
@@ -33,10 +33,10 @@ export default function Countdown() {
     { label: 'Secondes', value: time.seconds },
   ];
 
-  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Fashionist'ART – Mode & Art")}&dates=20260418T100000/20260418T220000&details=${encodeURIComponent("Événement mode & art au Centre Sportif d'Élouges (Dour). Entrée gratuite !")}&location=${encodeURIComponent("Centre Sportif d'Élouges, Rue du Stade, 7370 Dour, Belgique")}`;
+  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Fashionist'ART – Mode & Art")}&dates=20270415T100000/20270418T210000&details=${encodeURIComponent("Événement mode & art au Centre Athéna (Dour). Entrée gratuite !")}&location=${encodeURIComponent("Centre Athéna, Rue Émile Estiévenart 14, 7370 Dour, Belgique")}`;
 
   const shareUrl = window.location.origin;
-  const shareText = "Fashionist'ART — 18 avril 2026 — Centre Sportif d'Élouges (Dour). Entrée gratuite !";
+  const shareText = "Fashionist'ART — 15-18 avril 2027 — Centre Athéna (Dour). Entrée gratuite !";
 
   const handleShare = () => {
     const copyFallback = () => {
@@ -95,7 +95,7 @@ export default function Countdown() {
         ))}
       </div>
 
-      <p className="text-center text-white/40 text-sm mt-4 mb-6">18 avril 2026 · Centre Sportif d'Élouges, Dour</p>
+      <p className="text-center text-white/40 text-sm mt-4 mb-6">15-18 avril 2027 · Centre Athéna, Dour</p>
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 flex-wrap">
         <a href={googleCalUrl} target="_blank" rel="noopener noreferrer"

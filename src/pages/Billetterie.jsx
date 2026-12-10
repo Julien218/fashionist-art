@@ -23,14 +23,14 @@ export default function Billetterie() {
     await base44.entities.Registration.create({ ...form, source: 'website' });
     await base44.integrations.Core.SendEmail({
       to: form.email,
-      subject: "Confirmation d'inscription — Fashionist'ART — 18 avril 2026",
-      body: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#0A0A0F;color:#fff;padding:40px;border-radius:16px;"><h1 style="color:#FF2D8A;">Fashionist'<span style="color:#fff;font-weight:900;">ART</span></h1><h2 style="color:#fff;">Votre inscription est confirmée !</h2><p>Bonjour ${form.first_name} ${form.last_name},</p><p style="color:#aaa;">Votre inscription à <strong style="color:#fff;">Fashionist'ART</strong> est bien enregistrée.</p><div style="background:rgba(255,45,138,0.1);border:1px solid rgba(255,45,138,0.3);border-radius:12px;padding:20px;text-align:center;margin:20px 0;"><p style="margin:0;color:#FF2D8A;font-weight:700;font-size:18px;">📅 18 avril 2026</p><p style="margin:5px 0 0;color:#aaa;">📍 Centre Sportif d'Élouges (Dour), Belgique</p><span style="display:inline-block;margin-top:10px;background:linear-gradient(135deg,#D4AF37,#F5D76E);color:#000;padding:4px 16px;border-radius:20px;font-weight:700;font-size:12px;">🎉 ENTRÉE GRATUITE</span></div><p style="color:#aaa;">À très bientôt !</p><p style="color:#555;font-size:11px;">© 2026 Fashionist'ART</p></div>`
+      subject: "Confirmation d'inscription — Fashionist'ART — 15-18 avril 2027",
+      body: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#0A0A0F;color:#fff;padding:40px;border-radius:16px;"><h1 style="color:#FF2D8A;">Fashionist'<span style="color:#fff;font-weight:900;">ART</span></h1><h2 style="color:#fff;">Votre inscription est confirmée !</h2><p>Bonjour ${form.first_name} ${form.last_name},</p><p style="color:#aaa;">Votre inscription à <strong style="color:#fff;">Fashionist'ART</strong> est bien enregistrée.</p><div style="background:rgba(255,45,138,0.1);border:1px solid rgba(255,45,138,0.3);border-radius:12px;padding:20px;text-align:center;margin:20px 0;"><p style="margin:0;color:#FF2D8A;font-weight:700;font-size:18px;">📅 15-18 avril 2027</p><p style="margin:5px 0 0;color:#aaa;">📍 Centre Athéna (Dour), Belgique</p><span style="display:inline-block;margin-top:10px;background:linear-gradient(135deg,#D4AF37,#F5D76E);color:#000;padding:4px 16px;border-radius:20px;font-weight:700;font-size:12px;">🎉 ENTRÉE GRATUITE</span></div><p style="color:#aaa;">À très bientôt !</p><p style="color:#555;font-size:11px;">© 2027 Fashionist'ART</p></div>`
     });
     setLoading(false);
     setSuccess(true);
   };
 
-  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Fashionist'ART")}&dates=20260418T080000Z/20260418T200000Z&details=${encodeURIComponent("Fashionist'ART — Entrée gratuite !")}&location=${encodeURIComponent("Centre Sportif d'Élouges, Dour, Belgique")}`;
+  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Fashionist'ART")}&dates=20270415T080000Z/20270418T190000Z&details=${encodeURIComponent("Fashionist'ART — Entrée gratuite !")}&location=${encodeURIComponent("Centre Athéna, Dour, Belgique")}`;
 
   if (success) {
     return (
@@ -41,7 +41,7 @@ export default function Billetterie() {
             <Check className="w-10 h-10 text-green-400" />
           </div>
           <h2 className="font-display font-bold text-2xl text-white mb-3">Inscription confirmée !</h2>
-          <p className="text-white/50 mb-6">Un e-mail de confirmation vous a été envoyé. Rendez-vous le <strong className="text-white">18 avril 2026</strong> au <strong className="text-white">Centre Sportif d'Élouges (Dour)</strong>.</p>
+          <p className="text-white/50 mb-6">Un e-mail de confirmation vous a été envoyé. Rendez-vous le <strong className="text-white">15-18 avril 2027</strong> au <strong className="text-white">Centre Athéna (Dour)</strong>.</p>
           <FreeBadge className="mb-6" />
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a href={googleCalUrl} target="_blank" rel="noopener noreferrer" className="btn-outline flex items-center justify-center gap-2 text-sm">
@@ -62,9 +62,9 @@ export default function Billetterie() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-dark neon-border rounded-3xl p-8">
           <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-white/50 mb-8 p-4 rounded-2xl bg-white/3 border border-white/5">
-            <span className="flex items-center gap-2"><Calendar className="w-4 h-4 text-[#FF2D8A]" /> 18 avril 2026</span>
+            <span className="flex items-center gap-2"><Calendar className="w-4 h-4 text-[#FF2D8A]" /> 15-18 avril 2027</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
-            <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#FF2D8A]" /> Centre Sportif d'Élouges (Dour)</span>
+            <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#FF2D8A]" /> Centre Athéna (Dour)</span>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">

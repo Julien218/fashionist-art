@@ -55,7 +55,7 @@ export default function ArtistPreview() {
             <span className="text-[#FF2D8A] text-xs font-display font-semibold uppercase tracking-widest block mb-2">Artistes</span>
             <h2 className="font-display font-black text-[clamp(1.5rem,3.5vw,2.6rem)] text-white leading-tight tracking-tight">
               LES TALENTS DE{' '}
-              <span className="font-script text-[clamp(1.5rem,3.5vw,2.6rem)] text-[#FF2D8A]" style={{fontStyle:'italic'}}>L'ÉDITION 2026</span>
+              <span className="font-script text-[clamp(1.5rem,3.5vw,2.6rem)] text-[#FF2D8A]" style={{fontStyle:'italic'}}>L'ÉDITION 2027</span>
             </h2>
           </div>
           <Link to={createPageUrl('Artists')} className="px-4 py-1.5 rounded-full glass-dark border border-white/10 text-xs text-white/50 hover:text-white transition-colors">

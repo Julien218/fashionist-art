@@ -6,7 +6,7 @@ export default function SchemaOrgOrganization() {
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Fashionist'ART",
-      "description": "Une fusion unique entre mode et art au Centre Sportif d'Élouges (Dour), Belgique",
+      "description": "Une fusion unique entre mode et art au Centre Athéna (Dour), Belgique",
       "url": "https://fashionistart.base44.app",
       "logo": "https://media.base44.com/images/public/6a035427dca907aa03b71398/30db7f0e0_logoFashionistArtLogo.png",
       "sameAs": [
@@ -16,8 +16,8 @@ export default function SchemaOrgOrganization() {
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Rue du Stade",
-        "addressLocality": "Élouges",
+        "streetAddress": "Rue Émile Estiévenart 14",
+        "addressLocality": "Dour",
         "postalCode": "7370",
         "addressRegion": "Hainaut",
         "addressCountry": "BE"

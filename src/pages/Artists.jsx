@@ -29,7 +29,7 @@ export default function Artists() {
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <FreeBadge />
-          <SocialShare title="Artistes — Fashionist'ART" description="Découvrez les artistes de Fashionist'ART — 18 avril 2026 — Centre Sportif d'Élouges (Dour)" />
+          <SocialShare title="Artistes — Fashionist'ART" description="Découvrez les artistes de Fashionist'ART — 15-18 avril 2027 — Centre Athéna (Dour)" />
         </div>
 
         <SectionTitle title="Artistes" subtitle="Les talents qui façonnent Fashionist'ART" />
@@ -137,7 +137,7 @@ export default function Artists() {
         {/* Social links sous la grille */}
         <div className="text-center py-8">
           <p className="text-white/30 text-sm">
-            {artists.length} artistes • Fashionist'ART 2026 • Centre Sportif d'Élouges, Dour
+            {artists.length} artistes • Fashionist'ART 2027 • Centre Athéna, Dour
           </p>
         </div>
       </div>

@@ -11,8 +11,8 @@ import { MapPin, Clock, Car, Train, Bus, Loader2, Send, ParkingCircle } from 'lu
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
-// Google Maps embed — Centre Sportif d'Élouges, Dour
-const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2524.0!2d3.7760!3d50.3950!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c24b0000000001%3A0x1!2sCentre+Sportif+d%27%C3%89louges%2C+Dour!5e0!3m2!1sfr!2sbe!4v1700000000000!5m2!1sfr!2sbe";
+// Google Maps embed — Centre Athéna, Dour
+const MAP_EMBED_URL = "https://www.google.com/maps?q=Centre+Ath%C3%A9na,+Rue+%C3%89mile+Esti%C3%A9venart+14,+7370+Dour,+Belgique&output=embed";
 
 
 export default function Infos() {
@@ -37,14 +37,14 @@ export default function Infos() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
           <div className="space-y-5">
             {[
-              { icon: MapPin, color: 'text-[#FF2D8A]', title: 'Adresse', content: <p>Centre Sportif d'Élouges<br />Dour, Belgique</p> },
-              { icon: Clock, color: 'text-[#D4AF37]', title: 'Horaires', content: <p><strong>Samedi 18 avril 2026</strong><br />Ouverture des portes : 10h00<br />Fin de l'événement : 22h00</p> },
+              { icon: MapPin, color: 'text-[#FF2D8A]', title: 'Adresse', content: <p>Centre Athéna<br />Rue Émile Estiévenart 14<br />7370 Dour, Belgique</p> },
+              { icon: Clock, color: 'text-[#D4AF37]', title: 'Horaires', content: <p><strong>Du jeudi 15 au dimanche 18 avril 2027</strong><br />Horaires détaillés dans le programme</p> },
               { icon: Car, color: 'text-purple-400', title: 'Accès & Transports', content: (
                 <div className="space-y-2 text-sm">
                   <p className="flex items-start gap-2"><Car className="w-4 h-4 mt-0.5 text-[#FF2D8A]/60 flex-shrink-0" /><span><strong className="text-white">En voiture :</strong> Autoroute E19/E42, sortie Dour.</span></p>
                   <p className="flex items-start gap-2"><ParkingCircle className="w-4 h-4 mt-0.5 text-[#FF2D8A]/60 flex-shrink-0" /><span><strong className="text-white">Parking :</strong> Parking gratuit sur place.</span></p>
-                  <p className="flex items-start gap-2"><Train className="w-4 h-4 mt-0.5 text-[#FF2D8A]/60 flex-shrink-0" /><span><strong className="text-white">En train :</strong> Gare de Dour (SNCB), puis bus ou 15 min à pied.</span></p>
-                  <p className="flex items-start gap-2"><Bus className="w-4 h-4 mt-0.5 text-[#FF2D8A]/60 flex-shrink-0" /><span><strong className="text-white">En bus :</strong> Lignes TEC vers Dour-Élouges.</span></p>
+                  <p className="flex items-start gap-2"><Train className="w-4 h-4 mt-0.5 text-[#FF2D8A]/60 flex-shrink-0" /><span><strong className="text-white">En train :</strong> Gare de Dour (SNCB), puis bus ou quelques minutes à pied.</span></p>
+                  <p className="flex items-start gap-2"><Bus className="w-4 h-4 mt-0.5 text-[#FF2D8A]/60 flex-shrink-0" /><span><strong className="text-white">En bus :</strong> Lignes TEC vers Dour centre.</span></p>
                 </div>
               )},
             ].map(({ icon: Icon, color, title, content }) => (
@@ -66,7 +66,7 @@ export default function Infos() {
             {/* Static map image via OpenStreetMap staticmap */}
             <img
               src="https://staticmap.openstreetmap.de/staticmap.php?center=50.3945,3.7735&zoom=15&size=800x500&maptype=mapnik&markers=50.3945,3.7735,red"
-              alt="Carte Centre Sportif d'Élouges, Dour"
+              alt="Carte Centre Athéna, Dour"
               className="w-full h-full object-cover min-h-[400px]"
               onError={(e) => {
                 e.target.style.display = 'none';
@@ -77,13 +77,13 @@ export default function Infos() {
             <div className="hidden w-full h-full min-h-[400px] flex-col items-center justify-center gap-4 p-8 text-center">
               <MapPin className="w-12 h-12 text-[#FF2D8A]" />
               <div>
-                <p className="font-display font-bold text-white mb-1">Centre Sportif d'Élouges</p>
+                <p className="font-display font-bold text-white mb-1">Centre Athéna</p>
                 <p className="text-white/50 text-sm">Dour, Belgique</p>
               </div>
             </div>
             {/* Overlay link to Google Maps */}
             <a
-              href="https://www.google.com/maps/search/Centre+Sportif+%C3%89louges+Dour+Belgique/@50.3945,3.7735,15z"
+              href="https://www.google.com/maps/search/?api=1&query=Centre+Ath%C3%A9na+Rue+%C3%89mile+Esti%C3%A9venart+14+7370+Dour"
               target="_blank"
               rel="noopener noreferrer"
               className="absolute inset-0 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity"

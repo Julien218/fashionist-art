@@ -30,7 +30,7 @@ export default function ArtistShare({ artist }) {
 
   // post_social = texte optimisé pour les réseaux, bio_short = version courte, sinon fallback
   const postText = bioData?.post_social || bioData?.bio_short
-    || `🎨 Découvrez ${artist.name} — ${artist.discipline} — à Fashionist'ART le 18 avril 2026 à Dour, Belgique ! Entrée gratuite. #FashionistART #Mode #Art #Dour`;
+    || `🎨 Découvrez ${artist.name} — ${artist.discipline} — à Fashionist'ART du 15 au 18 avril 2027 à Dour, Belgique ! Entrée gratuite. #FashionistART #Mode #Art #Dour`;
   const encodedUrl = encodeURIComponent(artistUrl);
 
   const copyText = (text) => {

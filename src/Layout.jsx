@@ -245,7 +245,7 @@ export default function Layout({ children, currentPageName }) {
             </div>
           </div>
           <div className="border-t border-white/5 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/20 text-xs">© 2026 ASBL Starlight Dour — Fashionist'ART. Tous droits réservés.</p>
+            <p className="text-white/20 text-xs">© 2027 ASBL Starlight Dour — Fashionist'ART. Tous droits réservés.</p>
             <div className="flex items-center gap-2">
               <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a460cb984c65f748b49e7d/19955f85a_Logo_JS-InnovIA_EvoluTion_Autonome_02-26.png" alt="JS-InnovIA" className="h-6 opacity-40 hover:opacity-80 transition-opacity" />
               <span className="text-white/20 text-xs">Propulsé par JS-InnovIA</span>

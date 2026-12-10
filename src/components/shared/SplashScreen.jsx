@@ -158,7 +158,7 @@ export default function SplashScreen({ onDone }) {
                     <span className="font-script text-[#FF2D8A]">Fashionist'</span>
                     <span className="font-display font-black text-white">ART</span>
                   </div>
-                  <p className="text-white/60 font-display text-lg mt-2">18 avril 2026 · Dour, Belgique</p>
+                  <p className="text-white/60 font-display text-lg mt-2">15-18 avril 2027 · Dour, Belgique</p>
                   <p className="text-white/40 text-sm mt-1">Entrée gratuite</p>
                 </div>
                 <button

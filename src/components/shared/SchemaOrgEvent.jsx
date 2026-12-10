@@ -5,19 +5,19 @@ export default function SchemaOrgEvent({ event = {} }) {
     const schema = {
       "@context": "https://schema.org",
       "@type": "Event",
-      "name": event.name || "Fashionist'ART 2026",
-      "description": event.description || "Une fusion unique entre mode et art au Centre Sportif d'Élouges (Dour). Une expérience immersive mêlant performances, ateliers et expositions. Entrée gratuite !",
-      "startDate": event.startDate || "2026-04-18T10:00:00+02:00",
-      "endDate": event.endDate || "2026-04-18T22:00:00+02:00",
+      "name": event.name || "Fashionist'ART 2027",
+      "description": event.description || "Une fusion unique entre mode et art au Centre Athéna (Dour). Une expérience immersive mêlant performances, ateliers et expositions. Entrée gratuite !",
+      "startDate": event.startDate || "2027-04-15T10:00:00+02:00",
+      "endDate": event.endDate || "2027-04-18T21:00:00+02:00",
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "location": {
         "@type": "Place",
-        "name": event.locationName || "Centre Sportif d'Élouges",
+        "name": event.locationName || "Centre Athéna",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": event.streetAddress || "Rue du Stade",
-          "addressLocality": event.city || "Élouges",
+          "streetAddress": event.streetAddress || "Rue Émile Estiévenart 14",
+          "addressLocality": event.city || "Dour",
           "postalCode": event.postalCode || "7370",
           "addressRegion": event.region || "Hainaut",
           "addressCountry": event.country || "BE"
@@ -29,7 +29,7 @@ export default function SchemaOrgEvent({ event = {} }) {
         "price": event.price || "0",
         "priceCurrency": event.currency || "EUR",
         "availability": "https://schema.org/InStock",
-        "validFrom": event.validFrom || "2026-01-01"
+        "validFrom": event.validFrom || "2026-09-01"
       },
       "organizer": {
         "@type": "Organization",

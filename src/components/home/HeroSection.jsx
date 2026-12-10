@@ -6,12 +6,12 @@ import Countdown from '../shared/Countdown';
 import { CalendarPlus, ArrowRight, Facebook, Instagram, Link as LinkIcon, Check, Ticket, ChevronDown } from 'lucide-react';
 import { toast } from 'sonner';
 
-// ── Bannière officielle Fashionist'ART 2026 (JS-Innov.IA) ─────────────────
+// ── Bannière officielle Fashionist'ART 2027 (JS-Innov.IA) ─────────────────
 export default function HeroSection() {
   const [copied, setCopied] = useState(false);
-  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Fashionist'ART")}&dates=20260418T080000Z/20260418T200000Z&details=${encodeURIComponent("Fashionist'ART — Exposition art & mode. Entrée gratuite.")}&location=${encodeURIComponent("Centre Sportif d'Élouges, Dour, Belgique")}`;
+  const googleCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Fashionist'ART")}&dates=20270415T080000Z/20270418T190000Z&details=${encodeURIComponent("Fashionist'ART — Exposition art & mode. Entrée gratuite.")}&location=${encodeURIComponent("Centre Athéna, Dour, Belgique")}`;
   const shareUrl = 'https://www.fashionistartdour.be';
-  const shareText = encodeURIComponent("Fashionist'ART – 18 avril 2026, Centre Sportif d'Élouges (Dour). Mode & Art. Entrée gratuite ! 🎨👗");
+  const shareText = encodeURIComponent("Fashionist'ART – 15-18 avril 2027, Centre Athéna (Dour). Mode & Art. Entrée gratuite ! 🎨👗");
 
   const copyLink = () => {
     const fallback = () => {
@@ -104,7 +104,7 @@ export default function HeroSection() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark border border-white/10 mb-8 text-sm text-white/70 ml-3"
         >
           <span className="w-2 h-2 rounded-full bg-[#FF2D8A] animate-pulse" />
-          Événement gratuit • 18 avril 2026
+          Événement gratuit • 15-18 avril 2027
         </motion.div>
 
         {/* Titre principal — positionné sous la bannière */}
@@ -132,7 +132,7 @@ export default function HeroSection() {
               letterSpacing: "0.18em",
               textShadow: "0 0 30px rgba(255,45,138,0.5)"
             }}>
-            Dour 2026
+            Dour 2027
           </h2>
         </motion.div>
 
@@ -153,9 +153,9 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 0.45 }}
           className="flex flex-wrap items-center justify-center gap-3 mb-6 text-sm"
         >
-          <span className="flex items-center gap-2 text-white/70">📅 18 avril 2026</span>
+          <span className="flex items-center gap-2 text-white/70">📅 15-18 avril 2027</span>
           <span className="w-1 h-1 rounded-full bg-white/30" />
-          <span className="flex items-center gap-2 text-white/70">📍 Centre Sportif d'Élouges, Dour</span>
+          <span className="flex items-center gap-2 text-white/70">📍 Centre Athéna, Dour</span>
           <span className="w-1 h-1 rounded-full bg-white/30" />
           <span className="text-[#D4AF37] font-semibold">🎉 Entrée gratuite</span>
         </motion.div>

@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 const PAGES = [
   { label: 'Accueil', page: 'Home', desc: 'Page principale de Fashionist\'ART' },
-  { label: 'Programme', page: 'Programme', desc: 'Programme des activités du 18 avril 2026' },
+  { label: 'Programme', page: 'Programme', desc: 'Programme des activités du 15-18 avril 2027' },
   { label: 'Artistes & Partenaires', page: 'Artists', desc: 'Les artistes et partenaires de l\'événement' },
   { label: 'Galerie', page: 'Gallery', desc: 'Photos et vidéos de Fashionist\'ART' },
   { label: 'Infos pratiques', page: 'Infos', desc: 'Accès, horaires, accessibilité' },
@@ -31,7 +31,7 @@ export default function Sitemap() {
       <div className="max-w-2xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <h1 className="font-display font-black text-3xl text-white mb-2">Plan du site</h1>
-          <p className="text-white/40 text-sm mb-10">Fashionist'ART — 18 avril 2026, Dour, Belgique</p>
+          <p className="text-white/40 text-sm mb-10">Fashionist'ART — 15-18 avril 2027, Dour, Belgique</p>
 
           <div className="space-y-3">
             {PAGES.map(({ label, page, desc }) => (
