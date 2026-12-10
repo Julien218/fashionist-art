@@ -7,7 +7,7 @@ export default function SchemaOrgOrganization() {
       "@type": "Organization",
       "name": "Fashionist'ART",
       "description": "Une fusion unique entre mode et art au Centre Athéna (Dour), Belgique",
-      "url": "https://fashionistart.base44.app",
+      "url": "https://www.fashionistartdour.be",
       "logo": "https://www.fashionistartdour.be/media/30db7f0e0_logoFashionistArtLogo.webp",
       "sameAs": [
         "https://www.instagram.com/fashionist.art.dour/",
