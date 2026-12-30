@@ -1,64 +1,42 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
-import { supabase } from '@/api/supabaseClient';
+import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
+import { base44 } from '@/api/base44Client';
 
 const AuthContext = createContext();
 
-const ADMIN_EMAILS = [
-  'olivier.trevis@outlook.be',
-  // Ajouter d'autres admins si besoin
-];
-
+// Les rôles (admin…) sont décidés par le serveur : variable ADMIN_EMAILS et invitations.
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
-  const [isLoadingPublicSettings, setIsLoadingPublicSettings] = useState(false);
-  const [authError, setAuthError] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [authError] = useState(null);
   const [appPublicSettings] = useState({ name: "Fashionist'ART" });
 
-  useEffect(() => {
-    // Vérifier la session Supabase existante
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        setUser({ ...session.user, role: ADMIN_EMAILS.includes(session.user.email) ? 'admin' : 'user' });
-        setIsAuthenticated(true);
-      }
+  const checkUserAuth = useCallback(async () => {
+    try {
+      setUser(await base44.auth.me());
+    } catch {
+      setUser(null);
+    } finally {
       setIsLoadingAuth(false);
-    });
-
-    // Écouter les changements d'auth
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session?.user) {
-        setUser({ ...session.user, role: ADMIN_EMAILS.includes(session.user.email) ? 'admin' : 'user' });
-        setIsAuthenticated(true);
-      } else {
-        setUser(null);
-        setIsAuthenticated(false);
-      }
-      setIsLoadingAuth(false);
-    });
-
-    return () => subscription.unsubscribe();
+      setAuthChecked(true);
+    }
   }, []);
 
-  const logout = async () => {
-    await supabase.auth.signOut();
-    setUser(null);
-    setIsAuthenticated(false);
-  };
+  useEffect(() => { checkUserAuth(); }, [checkUserAuth]);
 
-  const navigateToLogin = () => {
-    window.location.href = '/admin';
-  };
+  const logout = () => base44.auth.logout('/');
+  const navigateToLogin = () => base44.auth.redirectToLogin(window.location.pathname);
 
   return (
     <AuthContext.Provider value={{
       user,
-      isAuthenticated,
+      isAuthenticated: !!user,
       isLoadingAuth,
-      isLoadingPublicSettings,
+      isLoadingPublicSettings: false,
+      authChecked,
       authError,
       appPublicSettings,
+      checkUserAuth,
       logout,
       navigateToLogin,
     }}>

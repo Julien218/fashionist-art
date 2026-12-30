@@ -45,7 +45,7 @@ export default function HistoireValidation() {
       approved_at: approve ? now : null,
       organizer_decision_note: note || null,
       validation_token: null,
-    });
+    }, { token });
     setDecision(approve ? 'approved' : 'rejected');
     setStatus('decided');
     setDeciding(false);

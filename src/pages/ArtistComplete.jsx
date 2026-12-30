@@ -58,9 +58,7 @@ export default function ArtistComplete() {
     try {
       await base44.entities.Artist.update(artist.id, {
         ...form,
-        info_request_token: null,
-        info_request_token_expires_at: null,
-      });
+      }, { token: new URLSearchParams(window.location.search).get('token') });
       setSuccess(true);
     } catch (e) {
       toast.error('Erreur lors de la sauvegarde.');

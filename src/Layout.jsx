@@ -50,7 +50,7 @@ export default function Layout({ children, currentPageName }) {
     <>
     <div className="min-h-screen bg-[#0A0A0F] text-white flex flex-col" style={{position:'relative'}}>
       {/* Artists et ArtistDetail gèrent leur propre SEOHead */}
-      {!['Artists', 'ArtistDetail'].includes(currentPageName) && <SEOHead pageName={currentPageName} />}
+      {!['Artists', 'ArtistDetail', 'Login'].includes(currentPageName) && <SEOHead pageName={currentPageName} />}
       {showSplash && <SplashScreen onDone={handleSplashDone} />}
       <div
         className="fixed inset-0 z-0 pointer-events-none select-none"

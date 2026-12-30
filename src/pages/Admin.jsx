@@ -40,7 +40,7 @@ export default function Admin() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    base44.auth.me().then((u) => { setUser(u); setLoading(false); }).catch(() => {
+    base44.auth.me().then((u) => { if (!u) { base44.auth.redirectToLogin('/Admin'); return; } setUser(u); setLoading(false); }).catch(() => {
       base44.auth.redirectToLogin(createPageUrl('Admin'));
     });
   }, []);

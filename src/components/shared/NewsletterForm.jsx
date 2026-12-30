@@ -21,14 +21,6 @@ export default function NewsletterForm({ light = false }) {
     const normalizedEmail = email.trim().toLowerCase();
     setLoading(true);
     try {
-      // Anti-doublon : on liste tous les abonnés actifs et on filtre côté client
-      const allSubs = await base44.entities.NewsletterSubscriber.list();
-      const existing = allSubs.filter(s => s.email === normalizedEmail && !s.unsubscribed);
-      if (existing && existing.length > 0) {
-        toast.error('Cette adresse est déjà inscrite à la newsletter.');
-        setLoading(false);
-        return;
-      }
       // Générer token de désinscription
       const token = Math.random().toString(36).substring(2) + Date.now().toString(36);
       await base44.entities.NewsletterSubscriber.create({

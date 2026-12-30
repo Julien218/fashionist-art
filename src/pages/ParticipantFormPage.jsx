@@ -51,7 +51,7 @@ export default function ParticipantFormPage() {
       age: form.age ? Number(form.age) : undefined,
       status: 'en_attente',
       submitted_at: new Date().toISOString(),
-    });
+    }, { token });
     setSubmitting(false);
     setDone(true);
     toast.success('Formulaire soumis avec succès !');
