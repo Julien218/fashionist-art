@@ -10,7 +10,8 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -p ./jsconfig.json",
     "preview": "vite preview",
-    "start": "node server/index.mjs"
+    "start": "node server/index.mjs",
+    "test": "node --test tests/cockpit-sso.test.mjs"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.65",
