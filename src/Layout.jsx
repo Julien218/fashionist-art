@@ -152,6 +152,10 @@ export default function Layout({ children, currentPageName }) {
                     <ChevronRight className="w-4 h-4 opacity-40" />
                   </Link>
                 ))}
+                <Link to={createPageUrl('Candidature')} onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 rounded-xl text-[#FF2D8A] hover:bg-white/5 transition-colors">
+                  <span>Devenir artiste</span>
+                  <ChevronRight className="w-4 h-4 opacity-40" />
+                </Link>
                 {isAuthenticated && (
                   <Link to={createPageUrl('MyArtist')} onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 rounded-xl text-[#D4AF37]/80 hover:bg-white/5 transition-colors">
                     <span>Mon artiste</span>
@@ -226,6 +230,7 @@ export default function Layout({ children, currentPageName }) {
                 {NAV_ITEMS.slice(4).map(i => (
                   <li key={i.page}><Link to={createPageUrl(i.page)} className="text-white/40 hover:text-white/80 text-sm transition-colors">{i.label}</Link></li>
                 ))}
+                <li><Link to={createPageUrl('Candidature')} className="text-white/40 hover:text-white/80 text-sm transition-colors">Devenir artiste</Link></li>
                 <li><Link to={createPageUrl('Partners')} className="text-white/40 hover:text-white/80 text-sm transition-colors">Partenaires</Link></li>
                 <li><Link to={createPageUrl('Legal')} className="text-white/40 hover:text-white/80 text-sm transition-colors">Mentions légales</Link></li>
               </ul>

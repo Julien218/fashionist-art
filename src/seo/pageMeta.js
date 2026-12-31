@@ -46,6 +46,12 @@ export const PAGE_META = {
     description:
       "Réservez gratuitement votre place pour Fashionist'ART Dour 2027, du 15 au 18 avril à Dour. Inscription en ligne en une minute.",
   },
+  Candidature: {
+    path: '/Candidature',
+    title: "Artistes, rejoignez-nous — Fashionist'ART Dour 2027",
+    description:
+      "Cirque, cerceau et tissu aériens, gospel, opéra, performances rares : proposez votre numéro pour Fashionist'ART, du 15 au 18 avril 2027 à Dour.",
+  },
   Actus: {
     path: '/Actus',
     title: "Actualités — Fashionist'ART Dour 2027",

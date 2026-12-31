@@ -31,6 +31,47 @@ function formData(d, forced = {}) {
   if (typeof out.email === 'string') out.email = out.email.trim().toLowerCase().slice(0, 200);
   return { ...out, ...forced };
 }
+
+// Candidature d'artiste déposée depuis /Candidature : liste fermée de champs, contrôles côté serveur.
+const CANDIDATURE_LIMITS = {
+  first_name: 80, last_name: 80, stage_name: 120, email: 200, phone: 40, city: 80, country: 80,
+  discipline: 80, discipline_detail: 160, act_description: 3000, portfolio_url: 500, social_url: 500,
+  act_duration: 80, team_size: 40, availability: 200, technical_needs: 2000, fee: 200, how_did_you_hear: 200,
+};
+const CANDIDATURE_REQUIRED = ['first_name', 'last_name', 'email', 'discipline', 'act_description', 'portfolio_url'];
+const EXHIBITORS = ['Arts visuels', 'Mode et couture'];
+const refuse = (message) => { throw Object.assign(new Error(message), { status: 400, expose: true }); };
+export function candidatureData(d = {}) {
+  if (d.fa_ref) refuse('Candidature refusée'); // champ piège, invisible pour un humain
+  const out = {};
+  for (const [k, max] of Object.entries(CANDIDATURE_LIMITS)) {
+    const v = typeof d[k] === 'string' ? d[k].trim().slice(0, max) : '';
+    if (v) out[k] = v;
+  }
+  if (CANDIDATURE_REQUIRED.some((k) => !out[k])) refuse('Merci de remplir tous les champs obligatoires');
+  out.email = out.email.toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(out.email)) refuse('Adresse e-mail invalide');
+  for (const k of ['portfolio_url', 'social_url']) {
+    if (!out[k]) continue;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(out[k])) out[k] = `https://${out[k]}`;
+    let ok = false;
+    try { const u = new URL(out[k]); ok = /^https?:$/.test(u.protocol) && u.hostname.includes('.'); } catch { /* lien illisible */ }
+    if (!ok) refuse('Lien invalide : copiez une adresse complète, par exemple https://youtube.com/…');
+  }
+  if (d.consent_rgpd !== true) refuse('Merci d’accepter le traitement de vos données pour envoyer la candidature');
+  if (d.age_ok !== true) refuse('Merci de confirmer votre âge ou l’accord d’un parent');
+  return {
+    ...out,
+    consent_rgpd: true,
+    age_ok: true,
+    consent_live: d.consent_live === true,
+    participation_type: EXHIBITORS.includes(out.discipline) ? 'exposant' : 'performeur',
+    source: 'candidature_site',
+    status: 'en_attente',
+    submitted_at: new Date().toISOString(),
+  };
+}
+
 const isPublishedPost = (r) => r.published === true || ['published', 'publie', 'publié'].includes(String(r.status || '').toLowerCase());
 // Fiche artiste visible seulement si elle est validée ou marquée « afficher sur le site ».
 const isVisibleArtist = (r) => r.show_on_site === true || ['approved', 'active'].includes(String(r.status || '').toLowerCase());
@@ -104,6 +145,32 @@ export const POLICIES = {
 
   // ---- Accès par lien personnel ----
   ParticipantForm: {
+    publicCreate: candidatureData,
+    afterPublicCreate: async (rec, { sendEmail, brandEmail, esc }) => {
+      const to = process.env.CONTACT_TO;
+      const name = rec.stage_name || `${rec.first_name} ${rec.last_name}`;
+      const line = (label, v) => (v ? `<p style="margin:6px 0;color:#ddd;"><span style="color:#888;">${label} :</span> ${esc(v)}</p>` : '');
+      const jobs = [sendEmail({
+        to: rec.email,
+        replyTo: to || undefined,
+        subject: "Candidature bien reçue — Fashionist'ART 2027",
+        html: brandEmail('Merci, votre candidature est arrivée !', `<p>Bonjour ${esc(rec.first_name)},</p>
+<p style="color:#aaa;">Nous avons bien reçu votre candidature (${esc(rec.discipline)}) pour Fashionist'ART, du 15 au 18 avril 2027 au Centre Athéna, à Dour.</p>
+<p style="color:#aaa;">Notre équipe la regarde et vous répond par e-mail. Ce message confirme la réception, pas encore votre participation.</p>`),
+      })];
+      if (to) jobs.push(sendEmail({
+        to,
+        replyTo: rec.email,
+        subject: `Nouvelle candidature — ${name} (${rec.discipline})`.replace(/[\r\n]+/g, ' '),
+        html: brandEmail('Nouvelle candidature d’artiste', `${line('Artiste', name)}${line('Contact', `${rec.first_name} ${rec.last_name} — ${rec.email}${rec.phone ? ` — ${rec.phone}` : ''}`)}
+${line('Discipline', [rec.discipline, rec.discipline_detail].filter(Boolean).join(' — '))}${line('Présentation', rec.act_description)}${line('Vidéo ou portfolio', rec.portfolio_url)}
+${line('Durée', rec.act_duration)}${line('Besoins techniques', rec.technical_needs)}${line('Tarif', rec.fee)}${line('Disponibilités', rec.availability)}
+<p style="color:#888;">Fiche complète : espace Admin du site, onglet Participants.</p>`),
+      }));
+      // Un e-mail en échec n'empêche pas l'autre de partir.
+      const failed = (await Promise.allSettled(jobs)).filter((r) => r.status === 'rejected');
+      if (failed.length) throw new Error(failed.map((f) => f.reason?.message).join(' | '));
+    },
     tokenField: 'invitation_token',
     protectedFields: ['invitation_token'],
     // Le participant peut seulement soumettre son formulaire : le statut passe « en attente ».

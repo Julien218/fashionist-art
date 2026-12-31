@@ -10,6 +10,7 @@ const PAGES = [
   { label: 'Galerie', page: 'Gallery', desc: 'Photos et vidéos de Fashionist\'ART' },
   { label: 'Infos pratiques', page: 'Infos', desc: 'Accès, horaires, accessibilité' },
   { label: 'Billetterie', page: 'Billetterie', desc: 'Réservation gratuite en ligne' },
+  { label: 'Devenir artiste', page: 'Candidature', desc: 'Proposer un numéro ou une œuvre pour 2027' },
   { label: 'Mentions légales', page: 'Legal', desc: 'Informations légales' },
   { label: 'Politique de confidentialité', page: 'Privacy', desc: 'Gestion des données personnelles' },
 ];
@@ -23,6 +24,7 @@ const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>https://www.fashionistartdour.be/Gallery</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.fashionistartdour.be/Infos</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.fashionistartdour.be/Billetterie</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.fashionistartdour.be/Candidature</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>`;
 
 export default function Sitemap() {

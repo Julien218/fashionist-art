@@ -183,19 +183,36 @@ export default function ParticipantsTab({ user }) {
                   ['Âge', selectedParticipant.age],
                   ['Ville', selectedParticipant.city],
                   ['Pays', selectedParticipant.country],
+                  ['Nom de scène', selectedParticipant.stage_name],
                   ['Discipline', selectedParticipant.discipline],
+                  ['Précision', selectedParticipant.discipline_detail],
+                  ['Durée', selectedParticipant.act_duration],
+                  ['Sur scène', selectedParticipant.team_size],
+                  ['Besoins techniques', selectedParticipant.technical_needs],
+                  ['Tarif', selectedParticipant.fee],
+                  ['Disponibilités', selectedParticipant.availability],
+                  ['Accord live / images', selectedParticipant.source === 'candidature_site' ? (selectedParticipant.consent_live ? 'Oui' : 'Non, à voir ensemble') : null],
                   ['Niveau', selectedParticipant.experience_level],
                   ['Type participation', selectedParticipant.participation_type],
-                  ['Portfolio', selectedParticipant.portfolio_url],
+                  ['Vidéo / portfolio', selectedParticipant.portfolio_url],
+                  ['Réseau social', selectedParticipant.social_url],
                   ['Besoins spéciaux', selectedParticipant.special_needs],
                   ['Comment entendu', selectedParticipant.how_did_you_hear],
                   ['Soumis le', selectedParticipant.submitted_at ? new Date(selectedParticipant.submitted_at).toLocaleString('fr-BE') : null],
                 ].filter(([, v]) => v).map(([label, value]) => (
                   <div key={label} className="flex gap-2">
                     <span className="text-white/40 min-w-[120px]">{label} :</span>
-                    <span className="text-white/80 break-all">{value}</span>
+                    {/^https?:\/\//.test(value)
+                      ? <a href={value} target="_blank" rel="noopener noreferrer" className="text-[#FF2D8A] underline break-all">{value}</a>
+                      : <span className="text-white/80 break-words min-w-0 whitespace-pre-wrap">{value}</span>}
                   </div>
                 ))}
+                {selectedParticipant.act_description && (
+                  <div>
+                    <p className="text-white/40 mb-1">Présentation du projet :</p>
+                    <p className="text-white/80 bg-white/5 rounded-xl p-3 text-xs leading-relaxed whitespace-pre-wrap">{selectedParticipant.act_description}</p>
+                  </div>
+                )}
                 {selectedParticipant.motivation && (
                   <div>
                     <p className="text-white/40 mb-1">Motivation :</p>
