@@ -259,7 +259,7 @@ app.post('/api/auth/logout', wrap(async (req, res) => {
   await cockpit.revoke(req, res);
   const token = parseCookies(req).fa_session;
   if (token && pool) await pool.query('DELETE FROM sessions WHERE token_hash = $1', [hash(token)]);
-  res.setHeader('Set-Cookie', 'fa_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0');
+  res.append('Set-Cookie', 'fa_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0');
   res.json({ ok: true });
 }));
 

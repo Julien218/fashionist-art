@@ -36,7 +36,11 @@ function setup({ identity = 'julien.pagin.pv@gmail.com', role = 'super_admin', e
     if (!u) return res.status(401).json({ error: 'Non connecté', delegated: u === null });
     res.json({ email: u.email, role: u.role });
   });
-  app.post('/api/auth/logout', async (req, res) => { await sso.revoke(req, res); res.json({ ok: true }); });
+  app.post('/api/auth/logout', async (req, res) => {
+    await sso.revoke(req, res);
+    res.append('Set-Cookie', 'fa_session=; Path=/; Max-Age=0');
+    res.json({ ok: true });
+  });
   app.post('/api/write', async (req, res) => res.json({ ok: !!(await sso.userFromRequest(req)) }));
   app.get('/Admin', (req, res) => res.send('admin'));
   const server = app.listen(0);
@@ -95,10 +99,14 @@ test('délégation revérifiée à chaque requête, révoquée à la déconnexio
   const me = await fetch(`${s.base}/api/auth/me`, { headers: { Cookie: cookie } });
   assert.deepEqual(await me.json(), { email: 'julien.pagin.pv@gmail.com', role: 'super_admin' });
   assert.equal(s.calls.at(-1).url, `${COCKPIT}/api/client-site-sso/verify`);
-  await post(s.base, '/api/auth/logout', { origin: SITE, cookie, body: '' });
+  const out = await post(s.base, '/api/auth/logout', { origin: SITE, cookie, body: '' });
+  const cleared = out.headers.getSetCookie();
+  assert.ok(cleared.some((c) => c.startsWith(`${BRIDGE_COOKIE}=;`) && c.includes('Max-Age=0')), 'cookie Cockpit effacé');
+  assert.ok(cleared.some((c) => c.startsWith('fa_session=;')), 'session directe effacée');
   const after = await fetch(`${s.base}/api/auth/me`, { headers: { Cookie: cookie } });
   assert.equal(after.status, 401);
   assert.equal((await after.json()).delegated, true);
+  assert.ok(after.headers.getSetCookie().some((c) => c.startsWith(`${BRIDGE_COOKIE}=;`)), 'délégation refusée effacée');
   s.close();
 });
 

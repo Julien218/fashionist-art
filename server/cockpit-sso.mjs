@@ -104,13 +104,16 @@ export function registerCockpitSso(app, options) {
   });
 
   // Revérification à chaque requête API portant la délégation. Pas de repli sur une autre session.
-  app.use('/api', (req, res, next) => {
+  // Une délégation refusée (expirée, révoquée, compte retiré) est effacée du navigateur :
+  // la requête reste refusée, et la connexion par e-mail redevient possible ensuite.
+  app.use('/api', async (req, res, next) => {
     if (!(BRIDGE_COOKIE in parseCookies(req))) return next();
     res.setHeader('Cache-Control', 'private, no-store');
     if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && !options.siteOrigins.includes(req.get('origin') || '')) {
       res.status(403).json({ error: 'Origine non autorisée.' });
       return;
     }
+    if (req.path !== '/integrations/cockpit/session' && (await userFromRequest(req)) === null) clear(res);
     next();
   });
 
