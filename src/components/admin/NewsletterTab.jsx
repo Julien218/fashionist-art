@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
+import ExportButton from './ExportButton';
+import { formatDate } from '@/lib/exportExcel';
 import { Loader2, Sparkles, Send, CheckCircle, Clock, Eye, ChevronDown, ChevronUp, Users } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
@@ -15,6 +17,8 @@ const STATUS_LABELS = {
   APPROVED: { label: 'Approuvée', color: 'bg-green-500/20 text-green-300' },
   SENT: { label: 'Envoyée', color: 'bg-blue-500/20 text-blue-300' },
 };
+
+const SUBSCRIBER_COLUMNS = [['Prénom', 'first_name'], ['E-mail', 'email'], ['Consentement du', (s) => formatDate(s.consent_date || s.created_date)]];
 
 export default function NewsletterTab({ user }) {
   const queryClient = useQueryClient();
@@ -37,7 +41,7 @@ export default function NewsletterTab({ user }) {
   const { data: subscribers = [] } = useQuery({
     queryKey: ['NewsletterSubscribers'],
     queryFn: async () => {
-      const all = await base44.entities.NewsletterSubscriber.list();
+      const all = await base44.entities.NewsletterSubscriber.list('-created_date', 5000);
       return all.filter(s => !s.unsubscribed);
     },
   });
@@ -104,6 +108,7 @@ export default function NewsletterTab({ user }) {
             <Users className="w-3 h-3" /> {subscribers.length} abonné(s) actif(s)
           </p>
         </div>
+        <ExportButton name="Newsletter" columns={SUBSCRIBER_COLUMNS} rows={subscribers} />
         <Button onClick={() => setShowGenForm(!showGenForm)}
           className="gap-2 text-white" style={{ background: 'linear-gradient(135deg,#FF2D8A,#9B26AF)' }}>
           <Sparkles className="w-4 h-4" /> Générer brouillon (IA)

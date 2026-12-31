@@ -7,7 +7,9 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import { UserPlus, Download, Mail, CheckCircle, XCircle, Clock, Eye, Loader2, Search } from 'lucide-react';
+import ExportButton from './ExportButton';
+import { formatDate, yesNo } from '@/lib/exportExcel';
+import { UserPlus, Mail, CheckCircle, XCircle, Clock, Eye, Loader2, Search } from 'lucide-react';
 
 const statusColors = {
   invite: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
@@ -17,6 +19,14 @@ const statusColors = {
 };
 const statusLabels = { invite: 'Invité', en_attente: 'En attente', valide: 'Validé', refuse: 'Refusé' };
 
+const EXPORT_COLUMNS = [
+  ['Prénom', 'first_name'], ['Nom', 'last_name'], ["Nom d'artiste", 'stage_name'], ['E-mail', 'email'], ['Téléphone', 'phone'],
+  ['Ville', 'city'], ['Pays', 'country'], ['Discipline', 'discipline'], ['Précision', 'discipline_detail'], ['Présentation', 'act_description'],
+  ['Photos des œuvres', 'portfolio_url'], ['Autre lien', 'social_url'], ['Œuvres', 'artworks'], ['Place et matériel', 'technical_needs'],
+  ['Disponibilités', 'availability'], ['Accord live et images', (p) => (p.source === 'candidature_site' ? yesNo(p.consent_live) : '')],
+  ['Statut', (p) => statusLabels[p.status] || p.status], ['Reçue le', (p) => formatDate(p.submitted_at || p.created_date)],
+];
+
 export default function ParticipantsTab({ user }) {
   const queryClient = useQueryClient();
   const [inviteEmail, setInviteEmail] = useState('');
@@ -25,11 +35,10 @@ export default function ParticipantsTab({ user }) {
   const [inviting, setInviting] = useState(false);
   const [search, setSearch] = useState('');
   const [selectedParticipant, setSelectedParticipant] = useState(null);
-  const [exporting, setExporting] = useState(false);
 
   const { data: participants = [], isLoading } = useQuery({
     queryKey: ['participants'],
-    queryFn: () => base44.entities.ParticipantForm.list('-created_date'),
+    queryFn: () => base44.entities.ParticipantForm.list('-created_date', 5000),
   });
 
   const updateStatus = useMutation({
@@ -51,17 +60,6 @@ export default function ParticipantsTab({ user }) {
       toast.error(res.data?.error || 'Erreur lors de l\'envoi');
     }
     setInviting(false);
-  };
-
-  const handleExport = async () => {
-    setExporting(true);
-    const res = await base44.functions.invoke('exportParticipantsCSV', {});
-    const blob = new Blob([res.data], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = `participants_fashionistart_${new Date().toISOString().split('T')[0]}.csv`;
-    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    setExporting(false);
   };
 
   const filtered = participants.filter(p => {
@@ -114,16 +112,12 @@ export default function ParticipantsTab({ user }) {
             {inviting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
             Envoyer l'invitation
           </Button>
-          <Button onClick={handleExport} disabled={exporting} variant="outline"
-            className="text-sm py-2.5 px-5 border-white/20 text-white/70 hover:text-white hover:bg-white/5">
-            {exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-            Exporter CSV
-          </Button>
         </div>
       </div>
 
       {/* Search + list */}
       <div>
+        <div className="mb-4"><ExportButton name="Exposants" columns={EXPORT_COLUMNS} rows={participants} /></div>
         <div className="relative mb-4">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
           <Input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher..."
