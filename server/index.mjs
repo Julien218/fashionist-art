@@ -11,14 +11,17 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import multer from 'multer';
 import { POLICIES, sanitizeForPublic } from './policies.mjs';
+import { registerCockpitSso } from './cockpit-sso.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
 const UPLOAD_DIR = process.env.UPLOAD_DIR || '/data/uploads';
 const PORT = Number(process.env.PORT || 3000);
 const SITE_URL = (process.env.SITE_URL || 'https://www.fashionistartdour.be').replace(/\/$/, '');
-const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || '')
-  .split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
+const emailList = (value) => String(value || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
+// Super administrateurs (Julien) et administrateurs (Olivier) : décidés par le serveur, jamais par le navigateur.
+const SUPER_ADMIN_EMAILS = emailList(process.env.SUPER_ADMIN_EMAILS);
+const ADMIN_EMAILS = emailList(process.env.ADMIN_EMAILS);
 const EMAIL_FROM = process.env.EMAIL_FROM || "Fashionist'ART <noreply@jsinnovia.com>";
 const SESSION_DAYS = 30;
 const LINK_MINUTES = 30;
@@ -107,12 +110,20 @@ function parseCookies(req) {
 
 function roleFor(user) {
   if (!user) return null;
-  if (ADMIN_EMAILS.includes(user.email.toLowerCase())) return user.role === 'super_admin' ? 'super_admin' : 'admin';
+  const email = user.email.toLowerCase();
+  if (SUPER_ADMIN_EMAILS.includes(email)) return 'super_admin';
+  if (ADMIN_EMAILS.includes(email)) return user.role === 'super_admin' ? 'super_admin' : 'admin';
   return user.role;
 }
 
+// Connexion déléguée par le Cockpit (initialisée plus bas, une fois l'application créée).
+let cockpit = { enabled: false, userFromRequest: async () => undefined, revoke: async () => {} };
+
 async function currentUser(req) {
   if (!pool) return null;
+  // Une délégation Cockpit présente prime : refusée => non connecté, sans repli sur une autre session.
+  const delegated = await cockpit.userFromRequest(req);
+  if (delegated !== undefined) return delegated;
   const token = parseCookies(req).fa_session;
   if (!token) return null;
   const { rows } = await pool.query(
@@ -168,6 +179,7 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', true);
 app.use('/api', express.json({ limit: '1mb' }));
+app.use('/api/integrations/cockpit', express.urlencoded({ extended: false, limit: '2kb' }));
 
 const needDb = (req, res, next) => (pool ? next() : res.status(503).json({ error: 'Base de données non configurée' }));
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => {
@@ -176,7 +188,24 @@ const wrap = (fn) => (req, res) => fn(req, res).catch((e) => {
 });
 const fail = (status, message) => Object.assign(new Error(message), { status, expose: true });
 
-app.get('/api/health', (req, res) => res.json({ ok: true, db: !!pool, email: !!process.env.RESEND_API_KEY }));
+cockpit = registerCockpitSso(app, {
+  siteOrigins: [SITE_URL, SITE_URL.replace('://www.', '://')],
+  isAdmin: (u) => isAdmin(u),
+  async userForEmail(email) {
+    if (!pool) return null;
+    const known = SUPER_ADMIN_EMAILS.includes(email) || ADMIN_EMAILS.includes(email);
+    const { rows } = known
+      ? await pool.query(
+        `INSERT INTO app_users (id, email, last_login_at) VALUES ($1,$2, now())
+         ON CONFLICT (email) DO UPDATE SET last_login_at = now() RETURNING *`,
+        [crypto.randomUUID(), email],
+      )
+      : await pool.query('SELECT * FROM app_users WHERE email = $1', [email]);
+    return rows[0] ? { ...rows[0], role: roleFor(rows[0]) } : null;
+  },
+});
+
+app.get('/api/health', (req, res) => res.json({ ok: true, db: !!pool, email: !!process.env.RESEND_API_KEY, cockpit: cockpit.enabled }));
 
 // ---- Connexion par lien e-mail ----
 app.post('/api/auth/request-link', needDb, wrap(async (req, res) => {
@@ -227,9 +256,10 @@ app.get('/api/auth/me', wrap(async (req, res) => {
 }));
 
 app.post('/api/auth/logout', wrap(async (req, res) => {
+  await cockpit.revoke(req, res);
   const token = parseCookies(req).fa_session;
   if (token && pool) await pool.query('DELETE FROM sessions WHERE token_hash = $1', [hash(token)]);
-  res.setHeader('Set-Cookie', 'fa_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0');
+  res.append('Set-Cookie', 'fa_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0');
   res.json({ ok: true });
 }));
 
