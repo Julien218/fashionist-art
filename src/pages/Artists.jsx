@@ -136,7 +136,7 @@ export default function Artists() {
 
         {/* Social links sous la grille */}
         <div className="text-center py-8">
-          <Link to={createPageUrl('Candidature')} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 bg-gradient-to-br from-[#FF2D8A] to-[#C2185B] text-white font-display font-bold rounded-full shadow-[0_4px_20px_rgba(255,45,138,0.35)] hover:brightness-110 transition mb-6">Rejoindre les artistes 2027</Link>
+          <Link to={createPageUrl('Candidature')} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 bg-gradient-to-br from-[#FF2D8A] to-[#C2185B] text-white font-display font-bold rounded-full shadow-[0_4px_20px_rgba(255,45,138,0.35)] hover:brightness-110 transition mb-6">Exposer en 2027</Link>
           <p className="text-white/30 text-sm">
             {artists.length} artistes • Fashionist'ART 2027 • Centre Athéna, Dour
           </p>

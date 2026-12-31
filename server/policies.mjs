@@ -32,14 +32,13 @@ function formData(d, forced = {}) {
   return { ...out, ...forced };
 }
 
-// Candidature d'artiste déposée depuis /Candidature : liste fermée de champs, contrôles côté serveur.
+// Candidature d'exposant déposée depuis /Candidature : liste fermée de champs, contrôles côté serveur.
 const CANDIDATURE_LIMITS = {
   first_name: 80, last_name: 80, stage_name: 120, email: 200, phone: 40, city: 80, country: 80,
   discipline: 80, discipline_detail: 160, act_description: 3000, portfolio_url: 500, social_url: 500,
-  act_duration: 80, team_size: 40, availability: 200, technical_needs: 2000, fee: 200, how_did_you_hear: 200,
+  artworks: 300, availability: 200, technical_needs: 2000, how_did_you_hear: 200,
 };
 const CANDIDATURE_REQUIRED = ['first_name', 'last_name', 'email', 'discipline', 'act_description', 'portfolio_url'];
-const EXHIBITORS = ['Arts visuels', 'Mode et couture'];
 const refuse = (message) => { throw Object.assign(new Error(message), { status: 400, expose: true }); };
 export function candidatureData(d = {}) {
   if (d.fa_ref) refuse('Candidature refusée'); // champ piège, invisible pour un humain
@@ -65,7 +64,7 @@ export function candidatureData(d = {}) {
     consent_rgpd: true,
     age_ok: true,
     consent_live: d.consent_live === true,
-    participation_type: EXHIBITORS.includes(out.discipline) ? 'exposant' : 'performeur',
+    participation_type: 'exposant',
     source: 'candidature_site',
     status: 'en_attente',
     submitted_at: new Date().toISOString(),
@@ -161,10 +160,10 @@ export const POLICIES = {
       if (to) jobs.push(sendEmail({
         to,
         replyTo: rec.email,
-        subject: `Nouvelle candidature — ${name} (${rec.discipline})`.replace(/[\r\n]+/g, ' '),
-        html: brandEmail('Nouvelle candidature d’artiste', `${line('Artiste', name)}${line('Contact', `${rec.first_name} ${rec.last_name} — ${rec.email}${rec.phone ? ` — ${rec.phone}` : ''}`)}
-${line('Discipline', [rec.discipline, rec.discipline_detail].filter(Boolean).join(' — '))}${line('Présentation', rec.act_description)}${line('Vidéo ou portfolio', rec.portfolio_url)}
-${line('Durée', rec.act_duration)}${line('Besoins techniques', rec.technical_needs)}${line('Tarif', rec.fee)}${line('Disponibilités', rec.availability)}
+        subject: `Nouvel exposant — ${name} (${rec.discipline})`.replace(/[\r\n]+/g, ' '),
+        html: brandEmail('Nouvelle candidature d’exposant', `${line('Artiste', name)}${line('Contact', `${rec.first_name} ${rec.last_name} — ${rec.email}${rec.phone ? ` — ${rec.phone}` : ''}`)}
+${line('Discipline', [rec.discipline, rec.discipline_detail].filter(Boolean).join(' — '))}${line('Présentation', rec.act_description)}${line('Photos des œuvres', rec.portfolio_url)}
+${line('Œuvres', rec.artworks)}${line('Place et matériel', rec.technical_needs)}${line('Disponibilités', rec.availability)}
 <p style="color:#888;">Fiche complète : espace Admin du site, onglet Participants.</p>`),
       }));
       // Un e-mail en échec n'empêche pas l'autre de partir.

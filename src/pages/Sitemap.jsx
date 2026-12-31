@@ -10,7 +10,7 @@ const PAGES = [
   { label: 'Galerie', page: 'Gallery', desc: 'Photos et vidéos de Fashionist\'ART' },
   { label: 'Infos pratiques', page: 'Infos', desc: 'Accès, horaires, accessibilité' },
   { label: 'Billetterie', page: 'Billetterie', desc: 'Réservation gratuite en ligne' },
-  { label: 'Devenir artiste', page: 'Candidature', desc: 'Proposer un numéro ou une œuvre pour 2027' },
+  { label: 'Devenir exposant', page: 'Candidature', desc: 'Exposer vos œuvres à l’édition 2027' },
   { label: 'Mentions légales', page: 'Legal', desc: 'Informations légales' },
   { label: 'Politique de confidentialité', page: 'Privacy', desc: 'Gestion des données personnelles' },
 ];
