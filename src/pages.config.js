@@ -54,6 +54,7 @@ import ArtistDetail from './pages/ArtistDetail';
 import Artists from './pages/Artists';
 import Billetterie from './pages/Billetterie';
 import Blog from './pages/Blog';
+import Candidature from './pages/Candidature';
 import Gallery from './pages/Gallery';
 import Histoire from './pages/Histoire';
 import HistoireValidation from './pages/HistoireValidation';
@@ -80,6 +81,7 @@ export const PAGES = {
     "Artists": Artists,
     "Billetterie": Billetterie,
     "Blog": Blog,
+    "Candidature": Candidature,
     "Gallery": Gallery,
     "Histoire": Histoire,
     "HistoireValidation": HistoireValidation,

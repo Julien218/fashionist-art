@@ -65,6 +65,17 @@ export default function Home() {
 
       <div className="divider max-w-4xl mx-auto" />
 
+      {/* Appel aux artistes */}
+      <section className="py-16 px-4">
+        <div className="max-w-3xl mx-auto text-center rounded-3xl p-8 md:p-12 border border-[#FF2D8A]/30 bg-[#0A0A0F]/85 backdrop-blur-xl">
+          <h2 className="font-display font-black text-[clamp(1.5rem,3.5vw,2.4rem)] leading-tight text-white mb-3">Artistes, surprenez-nous</h2>
+          <p className="text-white/70 mb-8">Cirque, cerceau et tissu aériens, gospel, opéra, performances visuelles, disciplines rares&nbsp;: rejoignez-nous et faites connaître votre art.</p>
+          <Link to={createPageUrl('Candidature')} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 bg-gradient-to-br from-[#FF2D8A] to-[#C2185B] text-white font-display font-bold rounded-full shadow-[0_4px_20px_rgba(255,45,138,0.35)] hover:brightness-110 transition">Proposer mon numéro</Link>
+        </div>
+      </section>
+
+      <div className="divider max-w-4xl mx-auto" />
+
       {/* About section */}
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
