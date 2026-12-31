@@ -48,9 +48,9 @@ export const PAGE_META = {
   },
   Candidature: {
     path: '/Candidature',
-    title: "Artistes, rejoignez-nous — Fashionist'ART Dour 2027",
+    title: "Devenir exposant — Fashionist'ART Dour 2027",
     description:
-      "Cirque, cerceau et tissu aériens, gospel, opéra, performances rares : proposez votre numéro pour Fashionist'ART, du 15 au 18 avril 2027 à Dour.",
+      "Peintres, sculpteurs, photographes, créateurs de mode : exposez vos œuvres à Fashionist'ART, du 15 au 18 avril 2027 à Dour.",
   },
   Actus: {
     path: '/Actus',
