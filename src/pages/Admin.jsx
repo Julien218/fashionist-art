@@ -13,6 +13,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import ParticipantsTab from '@/components/admin/ParticipantsTab';
+import RegistrationsTab from '@/components/admin/RegistrationsTab';
+import MessagesTab from '@/components/admin/MessagesTab';
 import StripeTab from '@/components/admin/StripeTab';
 import ArtistsTab from '@/components/admin/ArtistsTab';
 import NewsletterTab from '@/components/admin/NewsletterTab';
@@ -97,7 +99,8 @@ export default function Admin() {
             <TabsTrigger value="program" className="gap-2"><Calendar className="w-4 h-4" /> Programme</TabsTrigger>
             <TabsTrigger value="partners" className="gap-2"><Handshake className="w-4 h-4" /> Partenaires</TabsTrigger>
             <TabsTrigger value="media" className="gap-2"><Image className="w-4 h-4" /> Médias</TabsTrigger>
-            <TabsTrigger value="registrations" className="gap-2"><Mail className="w-4 h-4" /> Inscriptions</TabsTrigger>
+            <TabsTrigger value="registrations" className="gap-2"><UserPlus className="w-4 h-4" /> Inscriptions</TabsTrigger>
+            <TabsTrigger value="messages" className="gap-2"><Mail className="w-4 h-4" /> Messages</TabsTrigger>
             <TabsTrigger value="newsletter" className="gap-2"><Send className="w-4 h-4" /> Newsletter</TabsTrigger>
             <TabsTrigger value="blog" className="gap-2"><BookOpen className="w-4 h-4" /> Blog</TabsTrigger>
             <TabsTrigger value="marketing" className="gap-2"><Rocket className="w-4 h-4" /> Marketing</TabsTrigger>
@@ -130,7 +133,8 @@ export default function Admin() {
           ]} /></TabsContent>
           <TabsContent value="partners"><PartnerTab user={user} /></TabsContent>
           <TabsContent value="media"><GalleryMediaTab /></TabsContent>
-          <TabsContent value="registrations"><AdminReadOnly entity="Registration" queryClient={queryClient} columns={['first_name', 'last_name', 'email', 'accepts_terms', 'accepts_contact', 'created_date']} /></TabsContent>
+          <TabsContent value="registrations"><RegistrationsTab /></TabsContent>
+          <TabsContent value="messages"><MessagesTab /></TabsContent>
           <TabsContent value="newsletter"><NewsletterTab user={user} /></TabsContent>
           <TabsContent value="blog"><BlogTab /></TabsContent>
           <TabsContent value="marketing"><MarketingTab user={user} /></TabsContent>
@@ -255,41 +259,6 @@ function AdminCRUD({ entity, queryClient, fields }) {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
-  );
-}
-
-function AdminReadOnly({ entity, columns }) {
-  const { data: items = [], isLoading } = useQuery({
-    queryKey: [entity],
-    queryFn: () => base44.entities[entity].list('-created_date'),
-  });
-
-  return (
-    <div>
-      <h2 className="font-display font-bold text-xl mb-6 text-white">{entity} ({items.length})</h2>
-      {isLoading ? <Loader2 className="w-6 h-6 animate-spin mx-auto" /> : (
-        <div className="overflow-x-auto rounded-xl border border-white/10">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-white/10 bg-white/3">
-                {columns.map((col) => <th key={col} className="text-left py-3 px-3 font-display font-semibold text-xs uppercase tracking-wider text-white/40">{col}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((item) => (
-                <tr key={item.id} className="border-b border-white/5 hover:bg-white/3">
-                  {columns.map((col) => (
-                    <td key={col} className="py-2 px-3 text-white/70">
-                      {typeof item[col] === 'boolean' ? (item[col] ? '✓' : '✗') : (item[col] || '—')}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
     </div>
   );
 }

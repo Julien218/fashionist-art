@@ -105,8 +105,9 @@ export const POLICIES = {
   Registration: {
     publicCreate: (d) => formData(d, { status: 'confirmed' }),
     afterPublicCreate: async (rec, { sendEmail, brandEmail, esc }) => {
-      if (!rec.email) return;
-      await sendEmail({
+      const to = process.env.CONTACT_TO;
+      const jobs = [];
+      if (rec.email) jobs.push(sendEmail({
         to: rec.email,
         subject: "Confirmation d'inscription — Fashionist'ART — 15-18 avril 2027",
         html: brandEmail('Votre inscription est confirmée !', `<p>Bonjour ${esc(rec.first_name)} ${esc(rec.last_name)},</p>
@@ -116,7 +117,18 @@ export const POLICIES = {
 <p style="margin:5px 0 0;color:#aaa;">📍 Centre Athéna, Rue Émile Estiévenart 14, 7370 Dour</p>
 <p style="margin:10px 0 0;color:#D4AF37;font-weight:700;">ENTRÉE GRATUITE</p></div>
 <p style="color:#aaa;">À très bientôt !</p>`),
-      });
+      }));
+      if (to) jobs.push(sendEmail({
+        to,
+        replyTo: rec.email || undefined,
+        subject: `Nouvelle réservation — ${rec.first_name || ''} ${rec.last_name || ''}`.replace(/[\r\n]+/g, ' ').trim(),
+        html: brandEmail('Nouvelle réservation de visiteur', `<p><strong>${esc(rec.first_name)} ${esc(rec.last_name)}</strong> &lt;${esc(rec.email)}&gt;</p>
+<p style="color:#aaa;">Accepte d'être recontacté : ${rec.accepts_contact ? 'oui' : 'non'}</p>
+<p style="color:#888;">Liste complète : espace Admin du site, onglet Inscriptions.</p>`),
+      }));
+      // Un e-mail en échec n'empêche pas l'autre de partir.
+      const failed = (await Promise.allSettled(jobs)).filter((r) => r.status === 'rejected');
+      if (failed.length) throw new Error(failed.map((f) => f.reason?.message).join(' | '));
     },
   },
   ContactMessage: {
