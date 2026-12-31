@@ -41,7 +41,7 @@ export default function NewsletterTab({ user }) {
   const { data: subscribers = [] } = useQuery({
     queryKey: ['NewsletterSubscribers'],
     queryFn: async () => {
-      const all = await base44.entities.NewsletterSubscriber.list();
+      const all = await base44.entities.NewsletterSubscriber.list('-created_date', 5000);
       return all.filter(s => !s.unsubscribed);
     },
   });

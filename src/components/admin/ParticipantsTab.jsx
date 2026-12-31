@@ -38,7 +38,7 @@ export default function ParticipantsTab({ user }) {
 
   const { data: participants = [], isLoading } = useQuery({
     queryKey: ['participants'],
-    queryFn: () => base44.entities.ParticipantForm.list('-created_date'),
+    queryFn: () => base44.entities.ParticipantForm.list('-created_date', 5000),
   });
 
   const updateStatus = useMutation({
